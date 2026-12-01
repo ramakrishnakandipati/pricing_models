@@ -19,8 +19,8 @@ UI_PORT = int(os.environ.get("PRICING_UI_PORT", "8505"))
 API = f"http://127.0.0.1:{API_PORT}"
 UI = f"http://127.0.0.1:{UI_PORT}"
 TABS = ["1 · Live Session Pricing", "2 · Bayesian Optimization", "3 · Bandit Policy & Regret",
-        "4 · Segment Elasticity & Arms", "5 · API Playground & Architecture"]
-SLUGS = ["tab1_live_session_pricing", "tab2_bayesian_optimization", "tab3_bandit_regret", "tab4_segment_arms", "tab5_api_playground"]
+        "4 · Segment Elasticity & Arms", "5 · API Playground & Architecture", "6 · End-to-End Flow"]
+SLUGS = ["tab1_live_session_pricing", "tab2_bayesian_optimization", "tab3_bandit_regret", "tab4_segment_arms", "tab5_api_playground", "tab6_end_to_end_flow"]
 
 
 def wait_for(url: str, timeout: float = 180) -> None:
@@ -52,6 +52,17 @@ def settle(page, extra_ms: int = 1500) -> None:
     except Exception:
         pass
     page.wait_for_timeout(extra_ms)
+
+
+def trim_blank_bottom(path: Path, pad: int = 40) -> None:
+    """Crop the empty tail of a tall screenshot (the viewport is sized from scrollHeight, which includes padding)."""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    a = np.asarray(im)[:, 320:, :]                       # ignore the sidebar
+    rows = np.where((a < 245).any(axis=(1, 2)))[0]
+    if len(rows):
+        im.crop((0, 0, im.width, min(im.height, int(rows[-1]) + pad))).save(path)
 
 
 def main() -> None:
@@ -103,10 +114,22 @@ def main() -> None:
                     page.get_by_role("button", name="Simulate booking outcome").click()
                     settle(page)
                     assert page.get_by_text("posterior updated online").count() > 0, "outcome banner missing"
+                if i == 5:
+                    page.get_by_text("Flow D").first.wait_for(timeout=240_000)
+                    settle(page, 3000)
+                    assert page.get_by_text("Flow A").count() > 0
+                    # Streamlit scrolls an inner container, so grow the viewport to capture the whole tab
+                    page.set_viewport_size({"width": 1600, "height": 6000})
+                    settle(page, 3000)
+                    height = page.evaluate("document.querySelector('[data-testid=stMain]').scrollHeight")
+                    page.set_viewport_size({"width": 1600, "height": int(height) + 40})
+                    settle(page, 2000)
                 if i == 4:
                     page.get_by_role("button", name="Send request").click()
                     settle(page)
                 page.screenshot(path=str(SHOTS / f"{slug}.png"), full_page=True)
+                if i == 5:
+                    trim_blank_bottom(SHOTS / f"{slug}.png")
                 results[slug] = "ok"
                 print(f"captured {slug}")
             exc = page.locator('[data-testid="stException"]').count()

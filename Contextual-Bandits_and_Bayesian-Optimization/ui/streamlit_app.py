@@ -31,6 +31,7 @@ from models.engine import PricingEngine  # noqa: E402
 from models.evaluator import run_online_simulation  # noqa: E402
 from models.features import CHANNELS, LOYALTY, OUT, ROOM_TYPES, feature_names, load_config, tiers  # noqa: E402
 from models.gpu_utils import device_info  # noqa: E402
+from ui import flow_tab  # noqa: E402
 
 CFG = load_config()
 API_URL = os.environ.get("PRICING_API_URL", "http://127.0.0.1:5055")
@@ -168,7 +169,7 @@ def load_logs():
 st.title("Hospitality Online Exploration Pricing Engine")
 st.caption("GPU contextual bandits + Bayesian optimisation · safe price exploration under floors, ceilings and delayed feedback")
 tabs = st.tabs(["1 · Live Session Pricing", "2 · Bayesian Optimization", "3 · Bandit Policy & Regret",
-                "4 · Segment Elasticity & Arms", "5 · API Playground & Architecture"])
+                "4 · Segment Elasticity & Arms", "5 · API Playground & Architecture", "6 · End-to-End Flow"])
 
 # ============================================================================== TAB 1
 with tabs[0]:
@@ -421,3 +422,8 @@ with tabs[4]:
         st.json(be.metrics())
     except Exception as exc:  # noqa: BLE001
         st.warning(f"metrics unavailable: {exc}")
+
+
+# ============================================================================== TAB 6
+with tabs[5]:
+    flow_tab.render()

@@ -139,8 +139,8 @@ Single guests are noisy illustrations: on example 1 the offline ridge happens to
 ### Flow B - Bayesian optimisation (2 room types; 4 in-band seeds + 10 UCB evaluations)
 | Segment | True optimum | GP argmax before → after | Naive linear pick | Regret naive / GP before / GP after | Coverage before → after |
 |---|---|---|---|---|---|
-| Standard | $192 | $150 → $181 | $150 | $7.67 / $7.67 / $0.54 | 1% → 78% |
-| Suite | $298 | $235 → $295 | $235 | $9.50 / $9.50 / $0.03 | 0% → 100% |
+| Standard | $192 | $150 → $182 | $150 | $7.67 / $7.67 / $0.48 | 1% → 76% |
+| Suite | $298 | $235 → $297 | $235 | $9.50 / $9.50 / $0.00 | 0% → 100% |
 
 ### Flow C - feedback loop through the engine (3 events: booked, not booked, booked-then-cancelled)
 | Case | Rate | Propensity | Feedback steps | Final reward |
@@ -150,7 +150,7 @@ Single guests are noisy illustrations: on example 1 the offline ridge happens to
 | Booked, later cancelled (delayed) | $224.40 | 0.956 | pending (c_hat applied): $109.34 → cancellation arrives: $-56.67 | $-56.67 |
 
 ### Flow overall
-Worked-example regret (mean of 2 guests): static $19.63, offline ridge $11.15, LinUCB $17.68. BO regret: naive $8.59 vs GP $0.28.
+Worked-example regret (mean of 2 guests): static $19.63, offline ridge $11.15, LinUCB $17.68. BO regret: naive $8.59 vs GP $0.24.
 
 ## API (base `http://127.0.0.1:5055`, Swagger at `/docs`, spec at `/openapi.json`)
 ```bash
@@ -178,8 +178,11 @@ Regret in `/metrics/summary` is measured against the simulator oracle, so it exi
 
 ![tab2](outputs/screenshots/tab2_bayesian_optimization.png)
 
+## Presentation
+`presentation/Hospitality_Online_Pricing_Engine.pptx` (51 slides) covers the end-to-end flow, all models compared across the flow, overall / flow-level / stage-level metrics, a Streamlit-screenshot scenario story, an appendix and a glossary. Rebuild with `python presentation/build_deck.py` (see `presentation/README.md`).
+
 ## Layout
-`config/` YAML settings · `data/synthetic_generator.py` simulator + hidden oracle · `models/` GPU utils, features, reward, bandits, BO, evaluator, `engine.py` (service layer), `flows.py` (worked flows) · `api/app.py` · `ui/streamlit_app.py` + `ui/flow_tab.py` · `verification/verify_e2e.py` · `run_pipeline.py` · `tests/`.
+`config/` YAML settings · `data/synthetic_generator.py` simulator + hidden oracle · `models/` GPU utils, features, reward, bandits, BO, evaluator, `engine.py` (service layer), `flows.py` (worked flows) · `api/app.py` · `ui/streamlit_app.py` + `ui/flow_tab.py` · `verification/verify_e2e.py` · `run_pipeline.py` · `tests/` · `presentation/`.
 
 ## Known limitations
 - All results are simulator-based; real demand will differ.

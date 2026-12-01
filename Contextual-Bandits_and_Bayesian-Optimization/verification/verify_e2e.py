@@ -65,6 +65,27 @@ def trim_blank_bottom(path: Path, pad: int = 40) -> None:
         im.crop((0, 0, im.width, min(im.height, int(rows[-1]) + pad))).save(path)
 
 
+FLOW_SECTIONS = [("Overall metrics", "overall"), ("Stage 1-2", "stage1_2"), ("Flow A", "flowA"), ("Flow B", "flowB"),
+                 ("Flow C", "flowC"), ("Flow D", "flowD")]
+
+
+def save_flow_sections(page, full_png: Path) -> None:
+    """Slice the tall tab-6 screenshot at its section headings (used by the presentation story slides)."""
+    from PIL import Image
+    im = Image.open(full_png)
+    ys = []
+    for name, _ in FLOW_SECTIONS:
+        bb = page.locator("h3", has_text=name).first.bounding_box()
+        ys.append(int(bb["y"] + page.evaluate("0")) - 8)
+    ys.append(im.height)
+    out = SHOTS / "tab6_sections"
+    out.mkdir(exist_ok=True)
+    for (_, slug), y0, y1 in zip(FLOW_SECTIONS, ys, ys[1:]):
+        im.crop((300, max(y0, 0), im.width, min(y1, im.height))).save(out / f"{slug}.png")
+    # banner + title region
+    im.crop((300, 0, im.width, max(ys[0], 200))).save(out / "header.png")
+
+
 def main() -> None:
     from playwright.sync_api import sync_playwright
 
@@ -130,6 +151,7 @@ def main() -> None:
                 page.screenshot(path=str(SHOTS / f"{slug}.png"), full_page=True)
                 if i == 5:
                     trim_blank_bottom(SHOTS / f"{slug}.png")
+                    save_flow_sections(page, SHOTS / f"{slug}.png")
                 results[slug] = "ok"
                 print(f"captured {slug}")
             exc = page.locator('[data-testid="stException"]').count()

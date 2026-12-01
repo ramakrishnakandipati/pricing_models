@@ -144,8 +144,11 @@ Regret in `/metrics/summary` is measured against the simulator oracle, so it exi
 
 ![tab2](outputs/screenshots/tab2_bayesian_optimization.png)
 
+## Presentation
+`presentation/Hospitality_Online_Pricing_Engine.pptx` (51 slides) covers the end-to-end flow, all models compared across the flow, overall / flow-level / stage-level metrics, a Streamlit-screenshot scenario story, an appendix and a glossary. Rebuild with `python presentation/build_deck.py` (see `presentation/README.md`).
+
 ## Layout
-`config/` YAML settings · `data/synthetic_generator.py` simulator + hidden oracle · `models/` GPU utils, features, reward, bandits, BO, evaluator, `engine.py` (service layer), `flows.py` (worked flows) · `api/app.py` · `ui/streamlit_app.py` + `ui/flow_tab.py` · `verification/verify_e2e.py` · `run_pipeline.py` · `tests/`.
+`config/` YAML settings · `data/synthetic_generator.py` simulator + hidden oracle · `models/` GPU utils, features, reward, bandits, BO, evaluator, `engine.py` (service layer), `flows.py` (worked flows) · `api/app.py` · `ui/streamlit_app.py` + `ui/flow_tab.py` · `verification/verify_e2e.py` · `run_pipeline.py` · `tests/` · `presentation/`.
 
 ## Known limitations
 - All results are simulator-based; real demand will differ.

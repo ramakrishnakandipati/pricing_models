@@ -1,0 +1,77 @@
+{
+ "EI": {
+  "mean_regret": 0.030763198255627344,
+  "mean_argmax_err": 1.572327044025144,
+  "mean_coverage": 0.978125,
+  "mean_best_tested_regret": 0.027583522738218846,
+  "n_obs": 14,
+  "rows": [
+   {
+    "room": "Standard",
+    "regret": 0.06152639651125469,
+    "argmax_err": 3.144654088050288,
+    "coverage": 0.95625,
+    "n_obs": 14,
+    "best_tested_regret": 0.053246537197267685
+   },
+   {
+    "room": "Suite",
+    "regret": 0.0,
+    "argmax_err": 0.0,
+    "coverage": 1.0,
+    "n_obs": 14,
+    "best_tested_regret": 0.0019205082791700079
+   }
+  ]
+ },
+ "UCB": {
+  "mean_regret": 0.25332612071934335,
+  "mean_argmax_err": 6.4937106918238925,
+  "mean_coverage": 0.88125,
+  "mean_best_tested_regret": 0.14903028901878912,
+  "n_obs": 14,
+  "rows": [
+   {
+    "room": "Standard",
+    "regret": 0.4777289099582447,
+    "argmax_err": 10.062893081761018,
+    "coverage": 0.7625,
+    "n_obs": 14,
+    "best_tested_regret": 0.2979298743909169
+   },
+   {
+    "room": "Suite",
+    "regret": 0.028923331480442016,
+    "argmax_err": 2.9245283018867667,
+    "coverage": 1.0,
+    "n_obs": 14,
+    "best_tested_regret": 0.00013070364666134537
+   }
+  ]
+ },
+ "qEI": {
+  "mean_regret": 0.33398006044703266,
+  "mean_argmax_err": 9.591194968553467,
+  "mean_coverage": 0.946875,
+  "mean_best_tested_regret": 0.06804101858629252,
+  "n_obs": 16,
+  "rows": [
+   {
+    "room": "Standard",
+    "regret": 0.41961161237320255,
+    "argmax_err": 9.43396226415095,
+    "coverage": 0.96875,
+    "n_obs": 16,
+    "best_tested_regret": 0.024224669410912725
+   },
+   {
+    "room": "Suite",
+    "regret": 0.24834850852086277,
+    "argmax_err": 9.748427672955984,
+    "coverage": 0.925,
+    "n_obs": 16,
+    "best_tested_regret": 0.11185736776167232
+   }
+  ]
+ }
+}

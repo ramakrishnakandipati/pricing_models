@@ -207,6 +207,13 @@ guarantee a good price - guardrails and model choice still matter.
 |---|---|---|
 | ![](outputs/screenshots/06a_flow_single_quote.png) | ![](outputs/screenshots/06b_flow_capacity_portfolio.png) | ![](outputs/screenshots/06c_flow_monotonicity_guard.png) |
 
+## Presentation
+
+A 52-slide deck (`presentation/Two_Stage_Pricing_System.pptx`) covers the end-to-end flow, documentation overview, all five models
+compared across metrics and flows, overall / flow-level / stage-level metrics, the Streamlit screenshots told as a story,
+an appendix, a table of contents and a glossary with abbreviations. It is built from live metrics - see
+[`presentation/README.md`](presentation/README.md); rebuild with `python presentation/build_deck.py`.
+
 ## Outputs
 
 `outputs/models/` (`glm.pkl`, `xgboost*.json`, `lightgbm.txt`, `pytorch_nn.pt`, `encoder.pkl`, `metadata.json`) ·

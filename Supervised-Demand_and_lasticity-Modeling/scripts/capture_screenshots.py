@@ -61,7 +61,21 @@ def shoot(page, name, width=1700):
     print("saved", path.relative_to(ROOT))
 
 
+def flow_layout(page):
+    """Page-y positions of each stage header / overall section, used to crop story slides."""
+    return page.evaluate("""() => {
+        const top = e => Math.round(e.getBoundingClientRect().top + window.scrollY);
+        const h3 = [...document.querySelectorAll('h3')].find(e => e.innerText.includes('Overall metrics'));
+        const pipe = document.querySelector('.pipe');
+        const bm = [...document.querySelectorAll('h5')].find(e => e.innerText.includes('benchmark'));
+        return {stage_tops: [...document.querySelectorAll('.stg')].map(top), overall_top: h3 ? top(h3) : null,
+                pipe_top: pipe ? top(pipe) : null, pipe_bottom: pipe ? Math.round(pipe.getBoundingClientRect().bottom + window.scrollY) : null,
+                benchmark_top: bm ? top(bm) : null};
+    }""")
+
+
 def main():
+    import json
     from playwright.sync_api import sync_playwright
     OUT.mkdir(parents=True, exist_ok=True)
     api_port, ui_port = free_port(), free_port()
@@ -87,6 +101,7 @@ def main():
             settle(page, 4000)
             names = ["01_live_dynamic_pricer", "02_multi_room_capacity", "03_elasticity_explorer",
                      "04_model_benchmark_audit", "05_api_playground_telemetry", "06_end_to_end_flow"]
+            layout = {}
             tabs = page.get_by_role("tab")
             for k, nm in enumerate(names):
                 tabs.nth(k).click()
@@ -100,11 +115,14 @@ def main():
                 if k == 5:
                     settle(page, 8000)  # first load runs all flows
                     shoot(page, "06a_flow_single_quote.png")
+                    layout["06a"] = flow_layout(page)
                     for lab, fn in (("B | Capacity-constrained portfolio", "06b_flow_capacity_portfolio.png"),
                                     ("C | Monotonicity guard: constrained vs unconstrained", "06c_flow_monotonicity_guard.png")):
                         page.get_by_text(lab, exact=True).click()
                         settle(page, 3500)
                         shoot(page, fn)
+                        layout[fn[:3]] = flow_layout(page)
+                    (OUT / "flow_layout.json").write_text(json.dumps(layout, indent=1))
                     continue
                 shoot(page, nm + ".png")
             browser.close()

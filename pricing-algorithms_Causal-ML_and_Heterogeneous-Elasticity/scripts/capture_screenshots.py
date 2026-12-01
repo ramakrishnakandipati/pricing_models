@@ -23,8 +23,9 @@ from _servers import API_URL, UI_URL  # noqa: E402
 
 SHOTS = ROOT / "output" / "screenshots"
 VIEWPORT = {"width": 1440, "height": 900}
-TAB_PREFIXES = ["1", "2", "3", "4", "5"]
-TAB_SLUGS = ["data_endogeneity", "benchmarks_refutation", "elasticity_explorer", "pricing_simulator", "api_playground"]
+TAB_PREFIXES = ["1", "2", "3", "4", "5", "6"]
+TAB_SLUGS = ["end_to_end_flow", "data_endogeneity", "benchmarks_refutation", "elasticity_explorer", "pricing_simulator", "api_playground"]
+FLOW_SCROLLS = [0, 560, 1250, 1950, 2650, 3350, 4050, 4750, 5450]
 
 
 def settle(page: Page, extra: float = 2.5) -> None:
@@ -61,7 +62,7 @@ def capture_streamlit(page: Page) -> list[Path]:
     settle(page, 4)
     for i, slug in enumerate(TAB_SLUGS):
         click_tab(page, i)
-        if i == 3:  # interactive optimiser: nudge competitor-ADR slider, set OTA commission, then run
+        if i == 4:  # interactive optimiser: nudge competitor-ADR slider, set OTA commission, then run
             for label, key, n in (("Competitor ADR shift", "ArrowRight", 8), ("OTA commission", "ArrowRight", 6)):
                 sl = page.get_by_role("slider", name=re.compile(re.escape(label))).first
                 sl.focus()
@@ -70,21 +71,29 @@ def capture_streamlit(page: Page) -> list[Path]:
                 page.wait_for_timeout(400)
             page.get_by_role("button", name="Run constrained optimiser").click()
             settle(page, 4)
-        if i == 4:  # live API calls from inside the UI
+        if i == 5:  # live API calls from inside the UI
             page.get_by_role("button", name="Send request").click()
             settle(page, 2)
+        if i == 0:  # long end-to-end page: walk down it in viewport-sized steps
+            height = page.evaluate("() => (document.querySelector('[data-testid=\"stMain\"]') || document.body).scrollHeight")
+            for k, y in enumerate(FLOW_SCROLLS):
+                if y > height:
+                    break
+                scroll_main(page, y)
+                out.append(shot(page, f"streamlit_1_{slug}_{k + 1:02d}.png"))
+            continue
         scroll_main(page, 0)
         out.append(shot(page, f"streamlit_{i + 1}_{slug}_top.png"))
         scroll_main(page, 820)
         out.append(shot(page, f"streamlit_{i + 1}_{slug}_scroll.png"))
-        if i == 4:  # second request type: optimiser
+        if i == 5:  # second request type: optimiser
             scroll_main(page, 0)
             page.locator("[data-testid=stSelectbox]").filter(has_text="Endpoint").click()
             page.get_by_role("option", name="POST /api/v1/pricing/optimize").click()
             settle(page, 1.5)
             page.get_by_role("button", name="Send request").click()
             settle(page, 3)
-            out.append(shot(page, "streamlit_5_api_playground_optimize.png"))
+            out.append(shot(page, "streamlit_6_api_playground_optimize.png"))
     return out
 
 

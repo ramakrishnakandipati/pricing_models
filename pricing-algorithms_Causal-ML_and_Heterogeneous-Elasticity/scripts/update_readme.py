@@ -36,6 +36,51 @@ def img(path: Path, alt: str, width: int = 900) -> str:
     return f'<img src="{path.relative_to(ROOT).as_posix()}" alt="{alt}" width="{width}">'
 
 
+def flow_section(m: dict) -> str:
+    sys.path.insert(0, str(ROOT))
+    from src.pipeline import flows
+    from src.pipeline.model_store import ModelStore
+    F = flows.compute_all(ModelStore(), m)
+    (ROOT / "output" / "metrics" / "flow_examples.json").write_text(json.dumps(F, indent=2, default=float), encoding="utf-8")
+    ov = F["overall"]
+    out = ["## End-to-end flow (worked examples with metrics at every stage)", "",
+           "The Streamlit **End-to-End Flow** tab traces four flows through two examples each; the same numbers are shown here.", "",
+           "### Overall metrics", "",
+           md_table(pd.DataFrame([
+               {"Metric": "Elasticity RMSE: Biased XGBoost -> OrthoIV", "Value": f"{ov['rmse_biased']:.3f} -> {ov['rmse_orthoiv']:.3f} (-{ov['rmse_reduction_pct']:.0f}%)"},
+               {"Metric": "Bias %: Biased XGBoost / OrthoIV", "Value": f"{ov['bias_biased_pct']:+.1f}% / {ov['bias_orthoiv_pct']:+.1f}%"},
+               {"Metric": "OrthoIV 95% CI coverage", "Value": f"{100 * ov['ci_coverage_orthoiv']:.1f}%"},
+               {"Metric": "Refutations passed", "Value": ov["refutations_passed"]},
+               {"Metric": "RevPAR lift vs historical: causal / biased", "Value": f"{ov['revpar_lift_causal_pct']:+.2f}% / {ov['revpar_lift_biased_pct']:+.2f}%"},
+               {"Metric": "Net profit lift (causal, network-wide)", "Value": f"{ov['profit_lift_causal_pct']:+.2f}%"},
+               {"Metric": "Worked examples: mean |error| OrthoIV / Biased", "Value": f"{ov['mean_example_abs_error_orthoiv']:.3f} / {ov['mean_example_abs_error_biased']:.3f}"},
+               {"Metric": "Worked examples: mean profit regret OrthoIV / Biased", "Value": f"{ov['mean_example_regret_causal_pct']:.1f}% / {ov['mean_example_regret_biased_pct']:.1f}%"},
+               {"Metric": "Promo X-Learner RMSE; decisions correct", "Value": f"{ov['xlearner_rmse']:.3f}; {ov['promo_decisions_correct']}"}])),
+           "", "### Flow 1 - session -> causal elasticity -> demand curve -> best price", ""]
+    for ex in F["pricing"]:
+        s_ = ex["session"]
+        out += [f"**Example {ex['name']}** - {s_['room_tier']}, {s_['channel']}, lead {s_['lead_time_days']}d, "
+                f"{'Business' if s_['is_business'] else 'Leisure'}, loyalty {s_['loyalty_tier']}; true elasticity **{ex['true_eps']:.2f}**, true best price **${ex['best_price_true']:.0f}**", "",
+                md_table(pd.DataFrame(ex["models"])[["model", "eps", "lo", "hi", "abs_error", "chosen_price", "profit_regret_pct"]].rename(columns={
+                    "model": "Model", "eps": "eps", "lo": "CI lo", "hi": "CI hi", "abs_error": "|err|", "chosen_price": "Chosen price $",
+                    "profit_regret_pct": "Profit regret %"}), {"Chosen price $": "{:.0f}", "Profit regret %": "{:.1f}"}), ""]
+    out += ["### Flow 2 - property scenario -> constrained optimiser -> Historical vs Biased vs Causal", ""]
+    for sc in F["property"]:
+        p = sc["scenario"]
+        out += [f"**Scenario {sc['name']}** - rooms left {list(p['inventory'].values())}, competitors x{p['comp_mult']}, demand x{p['demand_mult']}, OTA {p['ota']:.0%}, occupancy {p['occ']:.0%}; solver `{sc['status']}` in {sc['solve_ms']:.0f} ms", "",
+                md_table(pd.DataFrame(sc["policies"])[["policy", "revpar", "adr", "occupancy", "net_margin", "net_profit", "revpar_lift_pct", "profit_lift_pct"]].rename(columns={
+                    "policy": "Policy", "revpar": "RevPAR $", "adr": "ADR $", "occupancy": "Occ.", "net_margin": "Net margin", "net_profit": "Net profit $",
+                    "revpar_lift_pct": "RevPAR lift %", "profit_lift_pct": "Profit lift %"}),
+                         {"Occ.": "{:.1%}", "Net margin": "{:.1%}", "Net profit $": "{:,.0f}", "RevPAR $": "{:.2f}", "ADR $": "{:.2f}", "RevPAR lift %": "{:+.2f}", "Profit lift %": "{:+.2f}"}), ""]
+    out += ["### Flow 3 - promo targeting: CATE -> break-even test -> decision", ""]
+    pr = pd.DataFrame([{"Example": e["name"], "True CATE": e["tau_true"], "X-Learner": e["tau_xlearner"], "Causal Forest": e["tau_forest"],
+                        "Forest CI": f"[{e['forest_ci95'][0]:.2f}, {e['forest_ci95'][1]:.2f}]", "Break-even": e["breakeven"], "Decision": e["decision"],
+                        "True margin change $/booking": e["true_margin_gain_per_booking"], "Correct": "yes" if e["decision_correct"] else "NO"} for e in F["promo"]])
+    out += [md_table(pr, {"True margin change $/booking": "{:+.2f}"}), "", "### Flow 4 - serving latency (API business logic, in-process)", "",
+            md_table(pd.DataFrame(F["serving"])[["endpoint", "example", "ms"]].rename(columns={"example": "Example", "ms": "Latency ms"}), {"Latency ms": "{:.1f}"}), ""]
+    return chr(10).join(out)
+
+
 def build(m: dict) -> str:
     hw, bench, tim, dg = m["hardware"], m["gpu_benchmark"], m["timings_s"], m["diagnostics"]
     el = pd.DataFrame(m["elasticity"])
@@ -133,7 +178,7 @@ flowchart LR
     SOL --> API[Flask REST API]
     IV --> API
     ML --> API
-    API --> UI[Streamlit 5-tab control plane]
+    API --> UI[Streamlit 6-tab control plane]
     SOL --> UI
     UI --> PW[Playwright screenshots]
     API --> PW
@@ -174,6 +219,8 @@ randomised experiment **{dg['relative_slope_experiment']:+.2f}** (truth {dg['mea
 
 ### Promo CATE (meta-learners vs causal forest)
 {md_table(promo)}
+
+{flow_section(m)}
 
 ## Pricing optimisation & policy evaluation
 
@@ -227,7 +274,7 @@ curl -X POST http://127.0.0.1:5055/api/v1/promo/cate -H "Content-Type: applicati
         out += f"\n{img(p, p.stem)}\n"
     out += "\n## Streamlit UI\n"
     for p in st_shots:
-        out += f"\n**{p.stem.replace('streamlit_', '').replace('_', ' ')}**\n\n{img(p, p.stem, 1000)}\n"
+        out += f"\n**{p.stem.replace('streamlit_', 'Tab ', 1).replace('_', ' ')}**\n\n{img(p, p.stem, 1000)}\n"
     out += "\n## Flask API responses\n"
     for p in api_shots:
         out += f"\n**{p.stem.replace('api_', '').replace('_', ' ')}**\n\n{img(p, p.stem, 1000)}\n"
@@ -239,9 +286,9 @@ src/utils/                gpu_utils (CUDA/XGB/LGBM/CatBoost builders + CPU fallb
 src/data/generator.py     GPU-vectorised structural DGP with ground-truth elasticity, instruments, hidden shock
 src/models/               baseline_supervised, dml_models, meta_learners, iv_models (OrthoIV + DeepIV), refutation
 src/optimization/         price_optimizer (DP + SLSQP constrained solver, counterfactual simulator)
-src/pipeline/             train_evaluate, plots, model_store, service (shared by API and UI)
+src/pipeline/             train_evaluate, plots, model_store, service, flows (worked examples; shared by API/UI/README)
 api/app.py                Flask REST API (+ Swagger at /apidocs)
-ui/streamlit_app.py       5-tab Streamlit control plane
+ui/streamlit_app.py       6-tab Streamlit control plane
 scripts/                  run_all, capture_screenshots, update_readme, verify_e2e
 tests/                    pytest suite
 output/                   models, metrics, plots, screenshots, logs

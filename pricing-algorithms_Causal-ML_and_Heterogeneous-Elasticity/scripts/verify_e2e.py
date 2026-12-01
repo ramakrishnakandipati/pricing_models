@@ -94,8 +94,9 @@ def verify_screenshots() -> None:
     check(any(p.name.startswith("streamlit_") for p in shots), f"{sum(p.name.startswith('streamlit_') for p in shots)} Streamlit screenshots")
     check(sum(p.name.startswith("api_") for p in shots) >= 5, f"{sum(p.name.startswith('api_') for p in shots)} API screenshots")
     check(all(p.stat().st_size > 15_000 for p in shots), "no blank/tiny screenshots (>15 KB each)")
-    for i in range(1, 6):
+    for i in range(1, 7):
         check(any(p.name.startswith(f"streamlit_{i}_") for p in shots), f"Streamlit tab {i} captured")
+    check(sum(p.name.startswith("streamlit_1_end_to_end_flow") for p in shots) >= 4, "end-to-end flow tab captured in >= 4 scroll steps")
     readme = (ROOT / "README.md")
     check(readme.exists() and "```mermaid" in readme.read_text(encoding="utf-8") and "output/screenshots" in readme.read_text(encoding="utf-8"),
           "README.md contains Mermaid diagrams + embedded screenshots")

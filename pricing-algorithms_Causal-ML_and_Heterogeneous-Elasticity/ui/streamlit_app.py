@@ -80,8 +80,11 @@ M, DF, HOLD = data["metrics"], data["df"], data["holdout"]
 OBS = DF[~DF["is_experiment"]]
 EXP = DF[DF["is_experiment"]]
 st.title("Hospitality Causal Pricing & Heterogeneous Elasticity")
-tabs = st.tabs(["1 - Data & Endogeneity", "2 - Model Benchmarks & Refutation", "3 - Elasticity Explorer",
-                "4 - Counterfactual Pricing Simulator", "5 - Live API Playground"])
+tabs = st.tabs(["1 - End-to-End Flow", "2 - Data & Endogeneity", "3 - Model Benchmarks & Refutation", "4 - Elasticity Explorer",
+                "5 - Counterfactual Pricing Simulator", "6 - Live API Playground"])
+with tabs[0]:
+    from ui import flow_tab
+    flow_tab.render(store, M)
 
 
 # ================================================ TAB 1 ========================================
@@ -90,7 +93,7 @@ def binned(d: pd.DataFrame, x: pd.Series, q: int = 20) -> tuple[pd.Series, pd.Se
     return x.groupby(b, observed=True).mean(), d["log_demand_index"].groupby(b, observed=True).mean()
 
 
-with tabs[0]:
+with tabs[1]:
     dg = M["diagnostics"]
     st.subheader("The price endogeneity trap")
     c = st.columns(6)
@@ -151,7 +154,7 @@ with tabs[0]:
 
 
 # ================================================ TAB 2 ========================================
-with tabs[1]:
+with tabs[2]:
     sc = pd.DataFrame(M["elasticity"])
     st.subheader("Elasticity recovery vs ground truth (held-out randomised sessions)")
     pick = st.multiselect("Models", sc["model"].tolist(), default=sc["model"].tolist(), key="t2_models")
@@ -216,7 +219,7 @@ def explore_grid(model: str, tier: str, channel: str, loyalty: int, occ: float) 
     return {"fr": fr, "p": p, "truth": true_elasticity(fr)}
 
 
-with tabs[2]:
+with tabs[3]:
     st.subheader("Heterogeneous price elasticity explorer")
     k = st.columns(5)
     mdl3 = k[0].selectbox("Model", [m for m in ELASTICITY_MODELS if m in store.available() or m == "DeepIV"], key="t3_model")
@@ -280,7 +283,7 @@ with tabs[2]:
 
 
 # ================================================ TAB 4 ========================================
-with tabs[3]:
+with tabs[4]:
     st.subheader("Counterfactual price & inventory simulator")
     mdl4 = st.selectbox("Elasticity model driving the optimiser", [m for m in ["OrthoIV", "DeepIV", "CausalForestDML", "LinearDML"] if m in ELASTICITY_MODELS], key="t4_model")
     cc = st.columns(4)
@@ -374,7 +377,7 @@ TEMPLATES = {
     "GET /api/v1/models/metrics": ("GET", "/api/v1/models/metrics", None),
     "GET /health": ("GET", "/health", None),
 }
-with tabs[4]:
+with tabs[5]:
     st.subheader("Live Flask API playground")
     ep = st.selectbox("Endpoint", list(TEMPLATES), key="t5_ep")
     method, path, tpl = TEMPLATES[ep]

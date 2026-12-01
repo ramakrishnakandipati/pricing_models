@@ -25,7 +25,10 @@ SHOTS = ROOT / "output" / "screenshots"
 VIEWPORT = {"width": 1440, "height": 900}
 TAB_PREFIXES = ["1", "2", "3", "4", "5", "6"]
 TAB_SLUGS = ["end_to_end_flow", "data_endogeneity", "benchmarks_refutation", "elasticity_explorer", "pricing_simulator", "api_playground"]
-FLOW_SCROLLS = [0, 560, 1250, 1950, 2650, 3350, 4050, 4750, 5450]
+# (slug, heading text, extra scroll offset in px) - aligned to section headings so every shot starts at a clean boundary
+FLOW_SHOTS = [("overview_overall_metrics", None, 0), ("stage1_2_data_diagnostics", "Stage 1-2", 0), ("flow1_examples_curves", "Flow 1", 0),
+              ("flow1_model_tables", "Flow 1", 640), ("stage4_validation", "Stage 4", 0), ("flow2_scenarios", "Flow 2", 0),
+              ("flow2_ratecards", "Flow 2", 660), ("flow3_promo_decisions", "Flow 3", 0), ("flow4_serving", "Flow 4", 0)]
 
 
 def settle(page: Page, extra: float = 2.5) -> None:
@@ -41,6 +44,22 @@ def scroll_main(page: Page, y: int) -> None:
     page.evaluate("(y) => { const m = document.querySelector('[data-testid=\"stMain\"]') || "
                   "document.querySelector('section.main'); if (m) m.scrollTo(0, y); }", y)
     page.wait_for_timeout(1200)
+
+
+def scroll_to_heading(page: Page, text: str | None, offset: int) -> None:
+    for _ in range(2):  # second pass corrects for layout shifts from charts that finished rendering
+        _scroll_once(page, text, offset)
+        page.wait_for_timeout(1100)
+
+
+def _scroll_once(page: Page, text: str | None, offset: int) -> None:
+    page.evaluate("""([t, off]) => {
+        const m = document.querySelector('[data-testid="stMain"]') || document.querySelector('section.main');
+        if (!m) return;
+        if (!t) { m.scrollTo(0, off); return; }
+        const h = [...m.querySelectorAll('h3')].find(e => e.innerText.trim().startsWith(t));
+        if (h) m.scrollTo(0, m.scrollTop + h.getBoundingClientRect().top - m.getBoundingClientRect().top - 90 + off);
+    }""", [text, offset])
 
 
 def shot(page: Page, name: str) -> Path:
@@ -74,13 +93,10 @@ def capture_streamlit(page: Page) -> list[Path]:
         if i == 5:  # live API calls from inside the UI
             page.get_by_role("button", name="Send request").click()
             settle(page, 2)
-        if i == 0:  # long end-to-end page: walk down it in viewport-sized steps
-            height = page.evaluate("() => (document.querySelector('[data-testid=\"stMain\"]') || document.body).scrollHeight")
-            for k, y in enumerate(FLOW_SCROLLS):
-                if y > height:
-                    break
-                scroll_main(page, y)
-                out.append(shot(page, f"streamlit_1_{slug}_{k + 1:02d}.png"))
+        if i == 0:  # long end-to-end page: one shot per section heading
+            for k, (name, heading, off) in enumerate(FLOW_SHOTS, 1):
+                scroll_to_heading(page, heading, off)
+                out.append(shot(page, f"streamlit_1_{slug}_{k:02d}_{name}.png"))
             continue
         scroll_main(page, 0)
         out.append(shot(page, f"streamlit_{i + 1}_{slug}_top.png"))

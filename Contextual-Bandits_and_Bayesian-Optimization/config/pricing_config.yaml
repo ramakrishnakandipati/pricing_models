@@ -1,0 +1,45 @@
+# Hospitality online pricing engine configuration
+seed: 7
+device:
+  prefer: cuda            # cuda | cpu  (automatic CPU fallback if CUDA unavailable)
+  bandit_dtype: float32
+  gp_dtype: float64
+
+# Discrete price tiers = multipliers applied to each room's rack rate
+tiers:
+  multipliers: [-0.15, -0.10, -0.05, 0.0, 0.05, 0.10, 0.15, 0.20]
+  labels: ["-15%", "-10%", "-5%", "Base Rack Rate", "+5%", "+10%", "+15%", "+20%"]
+
+# Per room type: rack rate, narrow historical logged band, hard guardrails, variable cost,
+# displacement scale (opportunity cost of selling a room when inventory is scarce)
+rooms:
+  Standard:         {base_rate: 187.0, hist_band: [180, 195], floor: 150.0, ceiling: 250.0, c_var: 35.0, disp_scale: 30.0}
+  Deluxe:           {base_rate: 235.0, hist_band: [228, 245], floor: 190.0, ceiling: 310.0, c_var: 45.0, disp_scale: 40.0}
+  Suite:            {base_rate: 292.0, hist_band: [280, 305], floor: 235.0, ceiling: 390.0, c_var: 70.0, disp_scale: 60.0}
+  Ancillary_Bundle: {base_rate: 60.0,  hist_band: [55, 65],   floor: 45.0,  ceiling: 85.0,  c_var: 8.0,  disp_scale: 4.0}
+
+bandit:
+  alpha: 0.02             # LinUCB exploration width (rewards are normalised by rack rate)
+  v: 0.02                 # Thompson posterior scale
+  ridge_lambda: 2.0
+  epsilon_max: 0.05       # hard cap on epsilon-exploration traffic share
+  ts_mc_samples: 200      # Monte-Carlo draws for Thompson propensities
+  warm_start_weight: 0.2  # down-weight of offline prior (keeps exploration alive)
+  neural:
+    hidden: [32]
+    embedding_dim: 32
+    retrain_every: 1000
+    epochs: 3
+    lr: 0.001
+    buffer: 20000
+
+bayes_opt:
+  beta: 2.0
+  q: 3
+  num_restarts: 8
+  raw_samples: 128
+
+simulation:
+  n_history: 20000
+  n_online: 10000
+  noise_sd: 0.0

@@ -1,0 +1,278 @@
+{
+  "device": {
+    "device": "cuda",
+    "cuda_available": true,
+    "torch_version": "2.15.0+cu132",
+    "device_name": "NVIDIA GeForce RTX 3090",
+    "vram_total_mb": 24576,
+    "vram_used_mb": 1242,
+    "torch_allocated_mb": 0.0
+  },
+  "config": {
+    "n_hist": 20000,
+    "n_online": 10000,
+    "seeds": 3
+  },
+  "history": {
+    "Ancillary_Bundle": {
+      "min_price": 55.005118809332565,
+      "max_price": 64.99701137678535,
+      "conversion": 0.8639133378469871
+    },
+    "Deluxe": {
+      "min_price": 228.00329811946239,
+      "max_price": 244.9947110067721,
+      "conversion": 0.7459212097095106
+    },
+    "Standard": {
+      "min_price": 180.00034765340757,
+      "max_price": 194.99739238531208,
+      "conversion": 0.7453662842012356
+    },
+    "Suite": {
+      "min_price": 280.00039114754344,
+      "max_price": 304.9986723524831,
+      "conversion": 0.6485115020297699
+    }
+  },
+  "offline_baseline": {
+    "per_tier_rmse": {
+      "ridge": [
+        11.053908997551146,
+        7.905324518301873,
+        5.830654023996039,
+        5.372284129856375,
+        6.585866159327801,
+        8.907303665499219,
+        12.050057498630322,
+        15.96659347486421
+      ],
+      "mlp": [
+        33.088864673289066,
+        16.357668895719023,
+        11.535333073275014,
+        11.501185545713698,
+        13.545213201149283,
+        16.488476373381317,
+        21.09033379362445,
+        27.769329542433724
+      ]
+    },
+    "policy": {
+      "ridge": {
+        "avg_regret": 5.042428229840212,
+        "extreme_tier_share": 1.0
+      },
+      "mlp": {
+        "avg_regret": 8.182992796872524,
+        "extreme_tier_share": 0.939
+      }
+    },
+    "in_band_tiers": [
+      3
+    ],
+    "static_regret": 5.266232492753884,
+    "truth_by_tier": [
+      74.17452295813604,
+      76.42337722101838,
+      77.97744052911791,
+      78.77277291930145,
+      78.69666307070972,
+      77.64969203570315,
+      75.60039348161384,
+      72.60425105735284
+    ],
+    "pred_by_tier": {
+      "ridge": [
+        77.48514607756248,
+        77.66528685721686,
+        77.83568541692203,
+        77.99734165300816,
+        78.15110900977115,
+        78.2977217535998,
+        78.4378161793995,
+        78.57194730040413
+      ],
+      "mlp": [
+        98.62108909855878,
+        82.85057796132664,
+        75.09181022291452,
+        72.21825583245975,
+        71.67810600526703,
+        73.59916587329683,
+        77.53427044311552,
+        82.7446149943452
+      ]
+    }
+  },
+  "online": {
+    "linucb": {
+      "n": 10000.0,
+      "cumulative_expected_margin": 800035.8128305875,
+      "cumulative_realised_margin": 797228.5488149937,
+      "cumulative_regret": 45568.23347466317,
+      "avg_regret": 4.556823347466317,
+      "avg_regret_first_third": 5.452588571020489,
+      "avg_regret_last_third": 3.597707149169868,
+      "best_arm_hit_rate_last_third": 0.2386238623862386,
+      "explore_rate": 0.06923333333333333,
+      "explore_rate_last_third": 0.064006400640064,
+      "conversion": 0.7398333333333333,
+      "arm_share_entropy": 0.9274048953598873,
+      "mean_price": 200.77725666666666,
+      "min_price": 51.0,
+      "max_price": 350.3999999999999
+    },
+    "thompson": {
+      "n": 10000.0,
+      "cumulative_expected_margin": 800901.5345339119,
+      "cumulative_realised_margin": 798272.5157982111,
+      "cumulative_regret": 44702.51177133874,
+      "avg_regret": 4.470251177133874,
+      "avg_regret_first_third": 5.105817861404158,
+      "avg_regret_last_third": 3.722703198895052,
+      "best_arm_hit_rate_last_third": 0.25392539253925395,
+      "explore_rate": 0.10893333333333333,
+      "explore_rate_last_third": 0.0961096109610961,
+      "conversion": 0.7433,
+      "arm_share_entropy": 0.9070994572735013,
+      "mean_price": 199.7713,
+      "min_price": 51.0,
+      "max_price": 350.3999999999999
+    },
+    "neural_ts": {
+      "n": 10000.0,
+      "cumulative_expected_margin": 800783.4148137547,
+      "cumulative_realised_margin": 799156.5774296377,
+      "cumulative_regret": 44820.631491495995,
+      "avg_regret": 4.4820631491495995,
+      "avg_regret_first_third": 5.1816063654318825,
+      "avg_regret_last_third": 3.7054025061470863,
+      "best_arm_hit_rate_last_third": 0.25662566256625663,
+      "explore_rate": 0.10373333333333333,
+      "explore_rate_last_third": 0.0911091109110911,
+      "conversion": 0.7365,
+      "arm_share_entropy": 0.9242765620966016,
+      "mean_price": 201.47844833333332,
+      "min_price": 51.0,
+      "max_price": 350.3999999999999
+    },
+    "static": {
+      "n": 10000.0,
+      "cumulative_expected_margin": 790966.3434270091,
+      "cumulative_realised_margin": 789504.7169373613,
+      "cumulative_regret": 54637.70287824146,
+      "avg_regret": 5.463770287824147,
+      "avg_regret_first_third": 5.3862979232437995,
+      "avg_regret_last_third": 5.486501596954905,
+      "best_arm_hit_rate_last_third": 0.11081108110811082,
+      "explore_rate": 0.0,
+      "explore_rate_last_third": 0.0,
+      "conversion": 0.7500666666666667,
+      "arm_share_entropy": 0.0,
+      "mean_price": 196.12506666666664,
+      "min_price": 60.0,
+      "max_price": 292.0
+    }
+  },
+  "ope": {
+    "linucb": {
+      "ips": 80.19133113198211,
+      "snips": 80.26758432885123,
+      "dm": 79.58957514745804,
+      "dr": 77.65935975893277,
+      "dr_se": 2.7834897302703387,
+      "ips_se": 3.6986636059783304,
+      "ess": 1092.2852460904023,
+      "true_value": 80.94456543289701
+    },
+    "thompson": {
+      "ips": 77.64614526118007,
+      "snips": 80.12087543774287,
+      "dm": 80.0422781731424,
+      "dr": 78.9724426386766,
+      "dr_se": 2.6151035117216828,
+      "ips_se": 3.4633856967559447,
+      "ess": 1152.8235458895244,
+      "true_value": 80.5907512295272
+    },
+    "neural_ts": {
+      "ips": 78.3462367436481,
+      "snips": 77.93458481875537,
+      "dm": 80.73915081645544,
+      "dr": 76.71970017195649,
+      "dr_se": 2.7536855921437593,
+      "ips_se": 3.5151073438497242,
+      "ess": 1195.3327875545144,
+      "true_value": 80.33421605111486
+    },
+    "static": {
+      "ips": 79.6859519231777,
+      "snips": 78.58575140352829,
+      "dm": 77.95285136566311,
+      "dr": 78.1548537773724,
+      "dr_se": 2.653158149702359,
+      "ips_se": 3.6580086504193723,
+      "ess": 1014.0,
+      "true_value": 78.74502983480427
+    }
+  },
+  "bayes_opt": {
+    "Standard": {
+      "gp_argmax": 183.6683417085427,
+      "true_argmax": 190.20100502512562,
+      "next_price_EI": 250.0,
+      "coverage95": 0.725,
+      "n_obs": 18,
+      "hist_band": [
+        180,
+        195
+      ]
+    },
+    "Deluxe": {
+      "gp_argmax": 244.2713567839196,
+      "true_argmax": 241.85929648241205,
+      "next_price_EI": 266.6114329301077,
+      "coverage95": 0.985,
+      "n_obs": 18,
+      "hist_band": [
+        228,
+        245
+      ]
+    },
+    "Suite": {
+      "gp_argmax": 300.42713567839195,
+      "true_argmax": 297.3115577889447,
+      "next_price_EI": 332.6613013553106,
+      "coverage95": 1.0,
+      "n_obs": 18,
+      "hist_band": [
+        280,
+        305
+      ]
+    },
+    "Ancillary_Bundle": {
+      "gp_argmax": 63.69346733668342,
+      "true_argmax": 63.49246231155779,
+      "next_price_EI": 85.0,
+      "coverage95": 0.515,
+      "n_obs": 18,
+      "hist_band": [
+        55,
+        65
+      ]
+    }
+  },
+  "plots": {
+    "offline_extrapolation": "outputs/plots/offline_extrapolation.png",
+    "regret_curves": "outputs/plots/regret_curves.png",
+    "cumulative_margin": "outputs/plots/cumulative_margin.png",
+    "explore_rate": "outputs/plots/explore_rate.png",
+    "arm_heatmaps": "outputs/plots/arm_heatmaps.png",
+    "context_weights": "outputs/plots/context_weights.png",
+    "ope_comparison": "outputs/plots/ope_comparison.png",
+    "gp_posterior": "outputs/plots/gp_posterior.png",
+    "bo_convergence": "outputs/plots/bo_convergence.png"
+  },
+  "runtime_sec": 399.6240985393524
+}

@@ -1,0 +1,21 @@
+numpy
+pandas
+scipy
+scikit-learn
+pyyaml
+torch>=2.4
+gpytorch>=1.13
+botorch>=0.12
+flask>=3.0
+flask-cors
+pydantic>=2.5
+waitress
+gunicorn; sys_platform != "win32"
+streamlit>=1.40
+plotly
+matplotlib
+seaborn
+requests
+playwright
+pytest
+flasgger

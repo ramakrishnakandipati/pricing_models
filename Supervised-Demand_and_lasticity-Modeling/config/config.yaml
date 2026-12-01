@@ -1,0 +1,81 @@
+seed: 42
+
+paths:
+  processed_dir: data/processed
+  models_dir: outputs/models
+  plots_dir: outputs/plots
+  logs_dir: outputs/logs
+
+data:
+  n_rows: 150000
+  n_days: 730
+  start_date: "2023-01-01"
+  total_rooms: 200
+  split: {train: 0.70, val: 0.15, test: 0.15}   # temporal (by stay date)
+  base_adr: 140.0
+  price_test_share: 0.12    # share of quotes that were randomized price experiments
+
+rooms:                       # comp ADR multiplier & rack rate per room type
+  Standard: {adr_mult: 1.00, rack_rate: 189.0, share: 0.50}
+  Deluxe:   {adr_mult: 1.30, rack_rate: 249.0, share: 0.35}
+  Suite:    {adr_mult: 1.80, rack_rate: 349.0, share: 0.15}
+
+channels:
+  Direct: {commission: 0.00}
+  OTA:    {commission: 0.15}
+  GDS:    {commission: 0.10}
+
+optimization:
+  variable_cost: 35.0         # c_v, housekeeping / turnover per room-night
+  price_step: 1.0             # grid-search increment ($)
+  guardrail_min_ratio: 0.60   # default floor = ratio * comp ADR
+  guardrail_max_ratio: 1.80   # default ceiling
+  tier_spread: 1.25           # Suite >= 1.25*Deluxe >= 1.25^2*Standard
+  eval_grid_points: 61        # per-row grid used for counterfactual evaluation
+  portfolio:
+    rooms: [Standard, Deluxe, Suite]
+    channels: [Direct, OTA]
+    default_capacity: 45
+    max_ratio: 2.5            # wider ceiling so shadow-pricing has room to push rates up
+    # quote volume (searches) per stay date for each room x channel cell
+    quote_volume:
+      Standard: {Direct: 70, OTA: 100}
+      Deluxe:   {Direct: 45, OTA: 65}
+      Suite:    {Direct: 18, OTA: 25}
+
+models:
+  glm: {l2: 0.0005, max_iter: 1500}
+  xgboost:
+    n_estimators: 1200
+    learning_rate: 0.05
+    max_depth: 6
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    early_stopping_rounds: 50
+  lightgbm:
+    n_estimators: 1500
+    learning_rate: 0.05
+    num_leaves: 63
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    min_child_samples: 40
+    early_stopping_rounds: 50
+    use_gpu: false            # GPU builds of LightGBM are rarely installed; CPU by default
+  pytorch_nn:
+    hidden: 64
+    ctx_hidden: 128
+    epochs: 60
+    batch_size: 4096
+    lr: 0.003
+    weight_decay: 0.0001
+    patience: 8
+
+evaluation:
+  monotonicity_rows: 3000
+  monotonicity_grid_points: 60
+  lift_rows: 20000
+
+api: {host: "127.0.0.1", port: 5000}
+ui:  {port: 8501, api_url: "http://localhost:5000"}

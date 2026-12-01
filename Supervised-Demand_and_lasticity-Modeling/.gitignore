@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.idea/
+data/processed/
+outputs/models/
+.pytest_cache/
+outputs/logs/*.log

@@ -1,0 +1,122 @@
+{
+  "metrics": {
+    "glm": {
+      "roc_auc": 0.687071259175607,
+      "log_loss": 0.49839782983439146,
+      "brier_score": 0.162098875928676,
+      "ece": 0.006959541099533452,
+      "monotonicity_violation_rate_pct": 0.0,
+      "rows_with_any_violation_pct": 0.0,
+      "mean_elasticity_at_comp": -1.1743314429470844,
+      "counterfactual_revenue_lift_pct": 2.7869676204517404,
+      "share_priced_at_ceiling_pct": 10.23,
+      "share_priced_at_floor_pct": 2.015,
+      "display_name": "Constrained_GLM",
+      "constrained": true,
+      "train_seconds": 0.5229959487915039,
+      "meta": {
+        "converged": true,
+        "n_iter": 98,
+        "final_loss": 0.492121620690984
+      }
+    },
+    "xgboost": {
+      "roc_auc": 0.6861705251270469,
+      "log_loss": 0.4991387276172186,
+      "brier_score": 0.16249665519540693,
+      "ece": 0.005725736532691454,
+      "monotonicity_violation_rate_pct": 0.0,
+      "rows_with_any_violation_pct": 0.0,
+      "mean_elasticity_at_comp": -0.7460125926581228,
+      "counterfactual_revenue_lift_pct": 5.364580783318536,
+      "share_priced_at_ceiling_pct": 3.38,
+      "share_priced_at_floor_pct": 0.0,
+      "display_name": "Monotonic_XGBoost",
+      "constrained": true,
+      "train_seconds": 0.6799991130828857,
+      "meta": {
+        "device": "cuda",
+        "best_iteration": 91
+      }
+    },
+    "lightgbm": {
+      "roc_auc": 0.6857627092177816,
+      "log_loss": 0.49914778410840405,
+      "brier_score": 0.16245450263493127,
+      "ece": 0.0063830630863235885,
+      "monotonicity_violation_rate_pct": 0.0,
+      "rows_with_any_violation_pct": 0.0,
+      "mean_elasticity_at_comp": -0.8849879119680369,
+      "counterfactual_revenue_lift_pct": 6.473513131298522,
+      "share_priced_at_ceiling_pct": 3.54,
+      "share_priced_at_floor_pct": 0.005,
+      "display_name": "Monotonic_LightGBM",
+      "constrained": true,
+      "train_seconds": 0.7397384643554688,
+      "meta": {
+        "device": "cpu",
+        "best_iteration": 88
+      }
+    },
+    "pytorch_nn": {
+      "roc_auc": 0.6866469135802469,
+      "log_loss": 0.49857019501747646,
+      "brier_score": 0.16214811559320094,
+      "ece": 0.005403059622231465,
+      "monotonicity_violation_rate_pct": 0.0,
+      "rows_with_any_violation_pct": 0.0,
+      "mean_elasticity_at_comp": -1.1180986008740341,
+      "counterfactual_revenue_lift_pct": 7.614413209085053,
+      "share_priced_at_ceiling_pct": 0.135,
+      "share_priced_at_floor_pct": 0.0,
+      "display_name": "PyTorch_Monotonic_NN",
+      "constrained": true,
+      "train_seconds": 5.404358625411987,
+      "meta": {
+        "device": "cuda",
+        "amp": true,
+        "epochs_run": 40,
+        "best_val_loss": 0.501688539981842
+      }
+    },
+    "xgboost_unconstrained": {
+      "roc_auc": 0.6860368376658231,
+      "log_loss": 0.4991125152631238,
+      "brier_score": 0.16247577586972053,
+      "ece": 0.007121157957033984,
+      "monotonicity_violation_rate_pct": 18.749717514124296,
+      "rows_with_any_violation_pct": 100.0,
+      "mean_elasticity_at_comp": -0.5914169497719878,
+      "counterfactual_revenue_lift_pct": 1.5073335038981253,
+      "share_priced_at_ceiling_pct": 8.64,
+      "share_priced_at_floor_pct": 0.0,
+      "display_name": "Unconstrained_XGBoost",
+      "constrained": false,
+      "train_seconds": 0.6686873435974121,
+      "meta": {
+        "device": "cuda",
+        "best_iteration": 88
+      }
+    }
+  },
+  "oracle": {
+    "roc_auc": 0.7004754961624527,
+    "log_loss": 0.49206594391673125,
+    "oracle_price_lift_pct": 13.283799328218262
+  },
+  "rows": {
+    "train": 105000,
+    "val": 22500,
+    "test": 22500
+  },
+  "device": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_memory_total_mb": 24576.0,
+    "gpu_memory_used_mb": 15414.0,
+    "gpu_utilization_pct": 1.0,
+    "torch_cuda": "13.2",
+    "array_backend": "numpy"
+  },
+  "total_seconds": 10.702656030654907
+}

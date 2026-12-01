@@ -1,0 +1,18 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.3
+pyarrow>=14
+PyYAML>=6
+joblib>=1.3
+matplotlib>=3.8
+torch>=2.2
+xgboost>=2.0
+lightgbm>=4.0
+flask>=3.0
+flask-cors>=4.0
+requests>=2.31
+streamlit>=1.35
+plotly>=5.20
+# Optional: GPU-accelerated grid evaluation in Stage 2 (pick the build matching your CUDA)
+# cupy-cuda12x

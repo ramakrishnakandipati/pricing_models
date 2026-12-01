@@ -101,7 +101,7 @@ h2.markdown(f"<div style='text-align:right;padding-top:1.6rem'><span class='badg
             f"{'Flask API connected' if mode_ok else 'Local inference (API offline)'}</span></div>", unsafe_allow_html=True)
 
 tabs = st.tabs(["1 | Live Dynamic Pricer", "2 | Multi-Room & Capacity", "3 | Elasticity Explorer",
-                "4 | Model Benchmark & Audit", "5 | API Playground & Telemetry"])
+                "4 | Model Benchmark & Audit", "5 | API Playground & Telemetry", "6 | End-to-End Flow"])
 
 # ================================================================== TAB 1
 with tabs[0]:
@@ -148,15 +148,15 @@ with tabs[0]:
         f.add_trace(go.Scatter(x=P, y=D * 100, name="D(p, x)", line=dict(color=ACCENT, width=3)))
         f.add_trace(go.Scatter(x=[r["optimal_price"]], y=[r["optimal_conversion"] * 100], mode="markers", name="p*", marker=dict(color=GOOD, size=14, symbol="star")))
         f.add_trace(go.Scatter(x=[r["baseline_price"]], y=[r["baseline_conversion"] * 100], mode="markers", name="Historical", marker=dict(color=WARM, size=11, symbol="diamond")))
-        c1.plotly_chart(layout(f, title="Demand curve (monotonic, never rises with price)", xaxis_title="Quoted ADR ($)", yaxis_title="Conversion %"), use_container_width=True)
+        c1.plotly_chart(layout(f, title="Demand curve (monotonic, never rises with price)", xaxis_title="Quoted ADR ($)", yaxis_title="Conversion %"), width="stretch")
         g = go.Figure()
         g.add_trace(go.Scatter(x=P, y=PR, name="Net profit", fill="tozeroy", line=dict(color=WARM, width=3), fillcolor="rgba(240,136,62,.15)"))
         g.add_trace(go.Scatter(x=[r["optimal_price"]], y=[r["expected_net_profit"]], mode="markers+text", text=[f"p*=${r['optimal_price']:.0f}"], textposition="top center", name="p*", marker=dict(color=GOOD, size=14, symbol="star")))
         g.add_vline(x=r["baseline_price"], line_dash="dot", line_color=MUTED, annotation_text="historical")
-        c2.plotly_chart(layout(g, title="Profit curve  (p(1-tau) - c_v) x D", xaxis_title="Quoted ADR ($)", yaxis_title="Expected net profit per quote ($)"), use_container_width=True)
+        c2.plotly_chart(layout(g, title="Profit curve  (p(1-tau) - c_v) x D", xaxis_title="Quoted ADR ($)", yaxis_title="Expected net profit per quote ($)"), width="stretch")
         e = go.Figure(go.Scatter(x=P, y=r["elasticity_curve"], line=dict(color="#d2a8ff", width=2.5), name="elasticity"))
         e.add_hline(y=-1, line_dash="dash", line_color=MUTED, annotation_text="unit elastic")
-        st.plotly_chart(layout(e, 260, title="Point price elasticity along the price grid", xaxis_title="Quoted ADR ($)", yaxis_title="eps"), use_container_width=True)
+        st.plotly_chart(layout(e, 260, title="Point price elasticity along the price grid", xaxis_title="Quoted ADR ($)", yaxis_title="eps"), width="stretch")
         st.caption(f"{r['n_candidates']} candidate prices evaluated in one batch | compute {r['compute_ms']:.1f} ms | backend {r['backend']} | request {r['inference_ms']:.1f} ms")
 
 # ================================================================== TAB 2
@@ -195,10 +195,10 @@ with tabs[1]:
     if cells["unconstrained_price"].notna().all():
         fig.add_bar(x=cells["label"], y=cells["unconstrained_price"], name="Uncapped optimum", marker_color="#6e7681")
     fig.update_layout(barmode="group")
-    cl.plotly_chart(layout(fig, 360, title="Optimal rates by room tier and channel", yaxis_title="$ / night"), use_container_width=True)
+    cl.plotly_chart(layout(fig, 360, title="Optimal rates by room tier and channel", yaxis_title="$ / night"), width="stretch")
     show = cells[["room_type", "booking_channel", "optimal_price", "conversion", "expected_bookings", "net_profit"]].copy()
     show["conversion"] = (show["conversion"] * 100).round(1).astype(str) + "%"
-    cr.dataframe(show.round(2), hide_index=True, use_container_width=True)
+    cr.dataframe(show.round(2), hide_index=True, width="stretch")
     cr.caption(f"Parity (Direct <= OTA): {'OK' if r['constraints']['parity_ok'] else 'VIOLATED'} | "
                f"Tier spread (x{CFG['optimization']['tier_spread']}): {'OK' if r['constraints']['tier_ok'] else 'VIOLATED'} | "
                f"{r['iterations']} iterations | {r['compute_ms']:.0f} ms")
@@ -222,7 +222,7 @@ with tabs[1]:
             fig.add_trace(go.Scatter(x=g["capacity"], y=g["price"], mode="lines+markers", name=cell))
         fig.add_vline(x=capacity, line_dash="dot", line_color=MUTED, annotation_text="current")
         st.plotly_chart(layout(fig, 400, title="Scarcer inventory pushes every rate upward (shadow price), parity & tier spreads preserved",
-                               xaxis_title="Available rooms C_avail", yaxis_title="Optimal rate ($)"), use_container_width=True)
+                               xaxis_title="Available rooms C_avail", yaxis_title="Optimal rate ($)"), width="stretch")
 
 # ================================================================== TAB 3
 with tabs[2]:
@@ -238,7 +238,7 @@ with tabs[2]:
                                               occupancies=occs, price_ratio=e_ratio))
     hm = go.Figure(go.Heatmap(z=g["elasticity"], x=leads, y=[o * 100 for o in occs], colorscale="Viridis_r",
                               colorbar=dict(title="eps")))
-    st.plotly_chart(layout(hm, 420, title=f"Elasticity heatmap - {e_seg} / {e_chan}", xaxis_title="Lead time (days)", yaxis_title="Occupancy %"), use_container_width=True)
+    st.plotly_chart(layout(hm, 420, title=f"Elasticity heatmap - {e_seg} / {e_chan}", xaxis_title="Lead time (days)", yaxis_title="Occupancy %"), width="stretch")
 
     st.markdown("##### Direct vs OTA, Leisure vs Corporate")
     occ_fix = st.slider("Occupancy for comparison %", 30, 95, 75, key="t3_occ") / 100
@@ -250,7 +250,7 @@ with tabs[2]:
             fig.add_trace(go.Scatter(x=leads, y=gg["elasticity"][0], name=f"{seg} / {ch}", mode="lines+markers",
                                      line=dict(dash="solid" if ch == "Direct" else "dash")))
     fig.add_hline(y=-1, line_dash="dot", line_color=MUTED)
-    st.plotly_chart(layout(fig, 380, title="Elasticity vs lead time", xaxis_title="Lead time (days)", yaxis_title="eps"), use_container_width=True)
+    st.plotly_chart(layout(fig, 380, title="Elasticity vs lead time", xaxis_title="Lead time (days)", yaxis_title="eps"), width="stretch")
 
     st.markdown("##### Sensitivity to price")
     prices = np.arange(60, 460, 5).tolist()
@@ -259,7 +259,7 @@ with tabs[2]:
         rr = must("/api/v1/predict_demand", dict(model=e_model, segment=seg, booking_channel=e_chan, lead_time_days=lead_v,
                                                  occupancy_pct=occ_fix, prices=prices))
         fig.add_trace(go.Scatter(x=prices, y=np.array(rr["demand"]) * 100, name=f"{seg} (lead {lead_v}d)"))
-    st.plotly_chart(layout(fig, 340, title="Conversion vs price by segment", xaxis_title="Quoted ADR ($)", yaxis_title="Conversion %"), use_container_width=True)
+    st.plotly_chart(layout(fig, 340, title="Conversion vs price by segment", xaxis_title="Quoted ADR ($)", yaxis_title="Conversion %"), width="stretch")
 
 # ================================================================== TAB 4
 with tabs[3]:
@@ -277,13 +277,13 @@ with tabs[3]:
         df = pd.DataFrame(rows)
         st.dataframe(df.style.format({c: "{:.4f}" for c in ["ROC-AUC", "Log-Loss", "Brier", "ECE"]} | {
             "Monotonicity violations %": "{:.2f}", "Rows with any violation %": "{:.1f}", "Counterfactual lift %": "{:+.2f}"})
-            .background_gradient(subset=["Monotonicity violations %"], cmap="Reds"), hide_index=True, use_container_width=True)
+            .background_gradient(subset=["Monotonicity violations %"], cmap="Reds"), hide_index=True, width="stretch")
         c1, c2, c3 = st.columns(3)
         colors = [("#ff7b72" if "Unconstrained" in n else ACCENT) for n in df["Model"]]
         for col, metric, title in ((c1, "Log-Loss", "Log-loss (lower is better)"), (c2, "Monotonicity violations %", "Monotonicity violations %"),
                                    (c3, "Counterfactual lift %", "Counterfactual revenue lift %")):
             f = go.Figure(go.Bar(x=df["Model"], y=df[metric], marker_color=colors))
-            col.plotly_chart(layout(f, 300, title=title), use_container_width=True)
+            col.plotly_chart(layout(f, 300, title=title), width="stretch")
         st.info("Unconstrained XGBoost matches the others on AUC / log-loss but violates monotonicity - it has learned that higher "
                 "rates (set by managers in peak periods) 'cause' more bookings. Constraints remove that failure mode.")
     else:
@@ -293,7 +293,7 @@ with tabs[3]:
              ("05_elasticity_heatmap.png", "Elasticity heatmap")]
     for fn, cap in plots:
         if (PLOTS / fn).exists():
-            st.image(str(PLOTS / fn), caption=cap, use_container_width=True)
+            st.image(str(PLOTS / fn), caption=cap, width="stretch")
 
 # ================================================================== TAB 5
 with tabs[4]:
@@ -336,3 +336,8 @@ with tabs[4]:
         st.write(f"**HTTP {status}** via `{mode}` in {ms:.1f} ms" + (f" (server inference {j.get('inference_ms')} ms)" if isinstance(j, dict) and 'inference_ms' in j else ""))
         trimmed = {k: (f"<array len {len(v)}>" if isinstance(v, list) and len(v) > 12 else v) for k, v in j.items()} if isinstance(j, dict) else j
         st.json(trimmed)
+
+# ================================================================== TAB 6
+with tabs[5]:
+    from ui.flow_tab import render as render_flow
+    render_flow(call, CFG)

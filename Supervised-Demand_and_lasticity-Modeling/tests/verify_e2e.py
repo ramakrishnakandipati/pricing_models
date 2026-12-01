@@ -119,9 +119,13 @@ def test_ui(api_url, label):
     at = AppTest.from_file(str(ROOT / "ui" / "streamlit_app.py"), default_timeout=240)
     at.run()
     check(f"UI[{label}] runs without exceptions", not at.exception, str([e.value for e in at.exception])[:300])
-    check(f"UI[{label}] renders 5 tabs", len(at.tabs) == 5, str(len(at.tabs)))
+    check(f"UI[{label}] renders 6 tabs", len(at.tabs) == 6, str(len(at.tabs)))
     vals = [m.value for m in at.metric]
     check(f"UI[{label}] KPI cards rendered", any(str(v).startswith("$") for v in vals) and len(vals) >= 4, str(vals[:6]))
+    check(f"UI[{label}] end-to-end flow tab renders all flows", len(at.radio(key="flow_choice").options) == 3 and len(at.dataframe) >= 5)
+    for opt in at.radio(key="flow_choice").options[1:]:
+        at.radio(key="flow_choice").set_value(opt).run()
+        check(f"UI[{label}] flow '{opt[:1]}' renders", not at.exception, str([e.value for e in at.exception])[:300])
     at.selectbox(key="t1_room").select("Suite").run()
     at.selectbox(key="t1_model").select("glm").run()
     check(f"UI[{label}] reacts to controls", not at.exception, str([e.value for e in at.exception])[:300])

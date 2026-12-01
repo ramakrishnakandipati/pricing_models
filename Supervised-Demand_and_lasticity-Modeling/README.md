@@ -16,7 +16,8 @@ python src/pipeline/train_and_evaluate.py       # trains 5 models, writes metric
 python api/app.py                               # Flask API  -> http://localhost:5000
 streamlit run ui/streamlit_app.py               # Workbench  -> http://localhost:8501
 
-python tests/verify_e2e.py                      # API + UI smoke / contract tests (65 checks)
+python tests/verify_e2e.py                      # API + UI smoke / contract tests (71 checks)
+python scripts/capture_screenshots.py           # optional: regenerate outputs/screenshots/ (needs `pip install playwright`)
 ```
 
 The UI works without the API (it falls back to running the same Flask app in-process); the badge
@@ -27,6 +28,8 @@ in the header shows which mode is active. Hardware is auto-detected: CUDA when a
 ```
 config/config.yaml              hyper-parameters, guardrails, room specs, ports
 data/generate_synthetic_data.py confounded quote/booking simulator
+scripts/capture_screenshots.py    Playwright screenshots of every tab -> outputs/screenshots/
+ui/flow_tab.py                  Tab 6 (end-to-end flows)
 src/utils/   device.py (GPU/CPU, CuPy/NumPy backend)  metrics.py  features.py  truth.py  pricing.py
 src/models/  constrained_glm.py  monotonic_gbdt.py  monotonic_nn.py  model_registry.py  base.py
 src/optimization/price_optimizer.py   grid search + SLSQP portfolio solver
@@ -113,18 +116,101 @@ Context fields (all optional with defaults): `room_type`, `booking_channel`, `se
 `rooms_available`, `booking_pace_7d`, `rack_rate`. If `historical_price` is omitted the baseline is the
 confounded rule a manager would have used (rate rises with occupancy and events).
 
-## Streamlit tabs
+## Streamlit workbench (6 tabs)
 
 1. **Live Dynamic Pricer** - KPI cards, demand curve, profit curve with `p*`, elasticity along the grid.
 2. **Multi-Room & Capacity** - capacity slider re-solves live; capacity sweep shows shadow pricing lifting all rates while parity holds.
 3. **Elasticity Explorer** - lead-time x occupancy heatmap; Direct vs OTA and Leisure vs Corporate comparisons.
 4. **Model Benchmark & Audit** - metric table/bars and the saved diagnostic plots.
 5. **API Playground & Telemetry** - GPU/CPU telemetry, health and a JSON request tester.
+6. **End-to-End Flow** - three flows x two worked examples, per-stage metrics and an overall scoreboard (below).
+
+The app uses a dark theme (`.streamlit/config.toml`). Full-page screenshots of every tab live in
+[`outputs/screenshots/`](outputs/screenshots) and are regenerated with `python scripts/capture_screenshots.py`.
+
+| Tab | Screenshot |
+|---|---|
+| 1 Live Dynamic Pricer | ![](outputs/screenshots/01_live_dynamic_pricer.png) |
+| 2 Multi-Room & Capacity | ![](outputs/screenshots/02_multi_room_capacity.png) |
+| 3 Elasticity Explorer | ![](outputs/screenshots/03_elasticity_explorer.png) |
+| 4 Model Benchmark & Audit | ![](outputs/screenshots/04_model_benchmark_audit.png) |
+| 5 API Playground & Telemetry | ![](outputs/screenshots/05_api_playground_telemetry.png) |
+
+## End-to-end flows (Tab 6)
+
+The tab opens with the pipeline and its headline metric per stage:
+
+`1 Data` 150,000 quotes, 22.8% conversion, corr(price, occupancy) 0.52 ->
+`2 Features` 21 context + 3 price features ->
+`3 Stage 1` AUC 0.687, ECE 0.005 ->
+`4 Audit` 0% monotonicity violations (constrained) vs 18.7% (unconstrained) ->
+`5 Stage 2` +7.6% revenue lift (oracle ceiling +13.3%) ->
+`6 Serve` Flask + Streamlit on CUDA/CPU.
+
+Each flow below is walked stage by stage for two examples; every number is computed live through the API
+(or the in-process fallback). Values shown are from the reference run and vary slightly with seed/hardware.
+
+### Flow A - single-quote dynamic pricing
+Stages: input & guardrails -> feature encoding -> Stage 1 demand at the historical price (4 models) -> monotonicity audit
+(price sweep inside guardrails) -> Stage 2 grid search -> decision & latency.
+
+| | A1 Soft weekday, leisure, Direct | A2 Event weekend, last-minute corporate, OTA |
+|---|---|---|
+| Historical rule price -> `p*` (NN) | $133 -> **$152** | $340 -> **$375** |
+| Lift vs historical (NN) | +1.6% | +1.2% |
+| Model agreement on `p*` (4 models) | $19 spread, mean $156 | $11 spread, mean $368 |
+| Audit: price steps where D rises | monotonic models 0/33; unconstrained **7/33** | monotonic 0/57; unconstrained **10/57** |
+| Flow cost | 13 API calls, ~200 ms | 13 API calls, ~160 ms |
+
+### Flow B - capacity-constrained portfolio
+Stages: stay-date demand -> Stage 1 surrogate demand per cell -> uncapped optimum vs inventory -> joint SLSQP solve ->
+constraint audit (parity, tier spread) -> business impact.
+
+| | B1 Soft Tuesday, 120 rooms | B2 Sold-out event Saturday, 35 rooms |
+|---|---|---|
+| Bookings if uncapped vs capacity | 44.5 vs 120 (slack) | 91.8 vs 35 (**binding**) |
+| Shadow price of a room | $0 | **$178** |
+| Expected profit | $5,364 (equal to uncapped) | $11,651 (uncapped $16,271 is unsellable) |
+| Average rate vs uncapped optimum | +0.0% | **+73.2%** (scarcity premium) |
+| Constraint audit | parity + tier spread PASS | parity + tier spread PASS (both at exactly 1.25x) |
+| Flow cost | 2 calls, ~390 ms | 2 calls, ~790 ms |
+
+### Flow C - monotonicity guard (constrained vs unconstrained)
+Stages: context -> price-response curves of all five models vs ground truth -> monotonicity audit -> each model's chosen
+price -> decision quality scored with the **true** demand curve -> verdict.
+
+| | C1 Peak leisure, Deluxe via OTA | C2 Mid-week corporate, Standard Direct |
+|---|---|---|
+| True optimum | $239 | $167 |
+| Monotonic NN `p*` / true lift | $239 / +81.3% | $189 / +5.2% |
+| Unconstrained XGB `p*` / true lift | $249 / +79.9% | **$251 / -33.9%** (GLM and XGBoost also -33.9%) |
+| Best model (true lift) | Monotonic NN +81.3% | LightGBM +7.2% |
+| Audit | constrained models PASS; unconstrained has rising steps | same |
+
+Reading C honestly: in C1 the historical price ($336) is so far above the optimum that almost any sensible model
+wins (+76% to +81%), so the unconstrained baseline is only 1.4 pp behind the best. In C2 the picture is mixed:
+GLM, XGBoost and the unconstrained model all choose the $251 ceiling and lose 33.9% of profit, because their
+curves stay flat or rise at high prices (tree models extrapolate flat), while LightGBM (+7.2%) and the NN (+5.2%)
+stay near the $167 optimum. Monotonicity removes the *rising* segments (0 violations) but does not by itself
+guarantee a good price - guardrails and model choice still matter.
+
+### Overall metrics
+| Metric | Value |
+|---|---|
+| Stage 1 best ROC-AUC | 0.687 (oracle 0.700) |
+| Monotonicity violations | 0% for all 4 constrained models vs 18.7% baseline |
+| Best counterfactual revenue lift | +7.6% (NN) = 57% of the +13.3% attainable |
+| API round trips in the tab | 40, ~107 ms average per call |
+| End-to-end checks | 71/71 checks pass (`tests/verify_e2e.py`) |
+
+| Flow A | Flow B | Flow C |
+|---|---|---|
+| ![](outputs/screenshots/06a_flow_single_quote.png) | ![](outputs/screenshots/06b_flow_capacity_portfolio.png) | ![](outputs/screenshots/06c_flow_monotonicity_guard.png) |
 
 ## Outputs
 
 `outputs/models/` (`glm.pkl`, `xgboost*.json`, `lightgbm.txt`, `pytorch_nn.pt`, `encoder.pkl`, `metadata.json`) ·
-`outputs/plots/01-05_*.png` · `outputs/logs/training_metrics.json`, `training.log`, `api.log`.
+`outputs/plots/01-05_*.png` · `outputs/screenshots/*.png` (UI) · `outputs/logs/training_metrics.json`, `training.log`, `api.log`.
 Generated data and model artifacts are git-ignored; regenerate with the commands above.
 
 ## Notes & limitations

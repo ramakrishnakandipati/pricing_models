@@ -16,3 +16,5 @@ streamlit>=1.35
 plotly>=5.20
 # Optional: GPU-accelerated grid evaluation in Stage 2 (pick the build matching your CUDA)
 # cupy-cuda12x
+# Optional: regenerate README screenshots (scripts/capture_screenshots.py)
+# playwright

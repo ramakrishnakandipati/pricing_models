@@ -1,0 +1,490 @@
+{
+  "hardware": {
+    "cuda_available": true,
+    "cupy": false,
+    "torch": "2.15.0+cu132",
+    "device_name": "NVIDIA GeForce RTX 3090",
+    "vram_gb": 24.0,
+    "compute_capability": "8.6",
+    "cuda_version": "13.2"
+  },
+  "config_seed": 42,
+  "diagnostics": {
+    "n_sessions": 150000,
+    "n_observational": 120013,
+    "n_experiment": 29987,
+    "cov_lnP_U": 0.07052522238364607,
+    "corr_lnP_U": 0.14640025957935726,
+    "raw_slope_obs": 1.133431362731776,
+    "relative_slope_obs": -0.5518405714752013,
+    "corr_price_booked_obs": 0.008229059360800756,
+    "relative_slope_experiment": -1.280877753537178,
+    "mean_true_elasticity": -1.2772887752856832,
+    "promo_rate": 0.11948,
+    "instrument_strength": {
+      "partial_F": 109409.54019375745,
+      "partial_R2": 0.6458096221766267
+    }
+  },
+  "elasticity": [
+    {
+      "model": "Biased XGBoost",
+      "mae": 0.8668905081900496,
+      "rmse": 0.9746284114184057,
+      "mean_eps_hat": -0.4540768181050219,
+      "mean_eps_true": -1.2787851818911837,
+      "bias": 0.8247083637861619,
+      "bias_pct": 64.49154834328844,
+      "corr_with_truth": 0.4692839644685848,
+      "wrong_sign_pct": 16.61386600860373,
+      "ci_coverage_95": null,
+      "mean_ci_width": null
+    },
+    {
+      "model": "Biased LightGBM",
+      "mae": 0.8688410981090364,
+      "rmse": 0.9746927447705543,
+      "mean_eps_hat": -0.46023423094328125,
+      "mean_eps_true": -1.2787851818911837,
+      "bias": 0.8185509509479024,
+      "bias_pct": 64.01004348027828,
+      "corr_with_truth": 0.4552590083246895,
+      "wrong_sign_pct": 17.190782672491416,
+      "ci_coverage_95": null,
+      "mean_ci_width": null
+    },
+    {
+      "model": "LinearDML",
+      "mae": 0.7321193749176356,
+      "rmse": 0.732451399727406,
+      "mean_eps_hat": -0.546665806973548,
+      "mean_eps_true": -1.2787851818911837,
+      "bias": 0.7321193749176356,
+      "bias_pct": 57.25116190624848,
+      "corr_with_truth": 0.9989784924677555,
+      "wrong_sign_pct": 20.655617434221497,
+      "ci_coverage_95": 0.0,
+      "mean_ci_width": 0.09350310299831427
+    },
+    {
+      "model": "NonParamDML",
+      "mae": 0.7322257730524551,
+      "rmse": 0.7395949876803161,
+      "mean_eps_hat": -0.5465634993464177,
+      "mean_eps_true": -1.2787851818911837,
+      "bias": 0.7322216825447658,
+      "bias_pct": 57.25916228258838,
+      "corr_with_truth": 0.9765060193001069,
+      "wrong_sign_pct": 18.051155500716977,
+      "ci_coverage_95": 0.0036682562443725616,
+      "mean_ci_width": 0.3047842320216889
+    },
+    {
+      "model": "CausalForestDML",
+      "mae": 0.7324599278383138,
+      "rmse": 0.7417129916608617,
+      "mean_eps_hat": -0.5463252540528699,
+      "mean_eps_true": -1.2787851818911837,
+      "bias": 0.7324599278383138,
+      "bias_pct": 57.277792878009855,
+      "corr_with_truth": 0.9712797461517854,
+      "wrong_sign_pct": 23.246740254110115,
+      "ci_coverage_95": 0.0,
+      "mean_ci_width": 0.27898982377406
+    },
+    {
+      "model": "OrthoIV",
+      "mae": 0.027267731927280832,
+      "rmse": 0.033666316685263445,
+      "mean_eps_hat": -1.2811435390513697,
+      "mean_eps_true": -1.2787851818911837,
+      "bias": -0.002358357160185794,
+      "bias_pct": -0.18442168345257498,
+      "corr_with_truth": 0.9975889467793135,
+      "wrong_sign_pct": 0.0,
+      "ci_coverage_95": 0.9284023076666555,
+      "mean_ci_width": 0.12164771741326176
+    },
+    {
+      "model": "DeepIV",
+      "mae": 0.06724962307123913,
+      "rmse": 0.083984614759869,
+      "mean_eps_hat": -1.2384283542633057,
+      "mean_eps_true": -1.2787851818911837,
+      "bias": 0.040356989304011076,
+      "bias_pct": 3.1558849660994266,
+      "corr_with_truth": 0.988415396996623,
+      "wrong_sign_pct": 0.0,
+      "ci_coverage_95": 0.3529529462767199,
+      "mean_ci_width": 0.08729135245084763
+    }
+  ],
+  "promo_cate": [
+    {
+      "model": "S-Learner",
+      "rmse": 0.0534738252822972,
+      "mae": 0.04223908715082679,
+      "corr": 0.934894309267729,
+      "mean_tau_hat": 0.301702082157135,
+      "mean_tau_true": 0.31661481086248483
+    },
+    {
+      "model": "T-Learner",
+      "rmse": 0.11872119679929614,
+      "mae": 0.0915497989437009,
+      "corr": 0.7845001838156316,
+      "mean_tau_hat": 0.3052215576171875,
+      "mean_tau_true": 0.31661481086248483
+    },
+    {
+      "model": "X-Learner",
+      "rmse": 0.042217236249860936,
+      "mae": 0.03130465849042519,
+      "corr": 0.9589780261813574,
+      "mean_tau_hat": 0.3103829324245453,
+      "mean_tau_true": 0.31661481086248483
+    },
+    {
+      "model": "R-Learner",
+      "rmse": 0.04768809270375097,
+      "mae": 0.03514140268677695,
+      "corr": 0.9494477991690263,
+      "mean_tau_hat": 0.3085244596004486,
+      "mean_tau_true": 0.31661481086248483
+    },
+    {
+      "model": "PromoCausalForest",
+      "rmse": 0.05428063334882654,
+      "mae": 0.043480601764501366,
+      "corr": 0.926669057455511,
+      "mean_tau_hat": 0.33274760332407716,
+      "mean_tau_true": 0.31661481086248483
+    }
+  ],
+  "refutations": [
+    {
+      "model": "LinearDML",
+      "original_mean_eps": -0.5452195523101554,
+      "placebo": {
+        "test": "placebo_treatment",
+        "placebo_mean_eps": 0.0005682299700943388,
+        "placebo_sd": 0.0026196849687010735,
+        "p_value": 0.6530269074121982,
+        "passed": true
+      },
+      "random_common_cause": {
+        "test": "random_common_cause",
+        "refuted_mean_eps": -0.5458509594593748,
+        "mean_shift": -0.0006314071492193651,
+        "p_value": 0.0826466590696705,
+        "passed": true
+      },
+      "subset": {
+        "test": "subset",
+        "subset_mean_eps": -0.5452486607152204,
+        "subset_sd": 0.005541827322158907,
+        "mean_shift": -2.9108405064914854e-05,
+        "p_value": 0.9911915558439037,
+        "passed": true
+      }
+    },
+    {
+      "model": "OrthoIV",
+      "original_mean_eps": -1.2799719639541227,
+      "placebo": {
+        "test": "placebo_treatment",
+        "placebo_mean_eps": 0.13649607202548214,
+        "placebo_sd": 0.7257538042841138,
+        "p_value": 0.69569531179219,
+        "passed": true
+      },
+      "random_common_cause": {
+        "test": "random_common_cause",
+        "refuted_mean_eps": -1.2792026911225303,
+        "mean_shift": 0.0007692728315923158,
+        "p_value": 0.1289054497076915,
+        "passed": true
+      },
+      "subset": {
+        "test": "subset",
+        "subset_mean_eps": -1.2765392094336003,
+        "subset_sd": 0.004427576779973127,
+        "mean_shift": 0.0034327545205220743,
+        "p_value": 0.15800649902860212,
+        "passed": true
+      }
+    }
+  ],
+  "erupt": [
+    {
+      "policy": "Historical RMS (m=1.00)",
+      "erupt_revenue": 37.353479497445534,
+      "erupt_se": 1.852946102026805,
+      "erupt_lift_pct": 0.0,
+      "oracle_expected_revenue": 35.26733618813051,
+      "mean_multiplier": 1.0
+    },
+    {
+      "policy": "Oracle (true elasticity)",
+      "erupt_revenue": 39.02914655363221,
+      "erupt_se": 1.7679732809467068,
+      "erupt_lift_pct": 4.485973137525967,
+      "oracle_expected_revenue": 37.870610632347514,
+      "mean_multiplier": 0.9442008203554874
+    },
+    {
+      "policy": "Biased XGBoost",
+      "erupt_revenue": 37.86321332321374,
+      "erupt_se": 1.860993476478904,
+      "erupt_lift_pct": 1.3646220716950097,
+      "oracle_expected_revenue": 35.31781442586625,
+      "mean_multiplier": 1.11310401173842
+    },
+    {
+      "policy": "Biased LightGBM",
+      "erupt_revenue": 37.72861428827872,
+      "erupt_se": 1.860839472860603,
+      "erupt_lift_pct": 1.004283391748939,
+      "oracle_expected_revenue": 35.30225478612791,
+      "mean_multiplier": 1.1134941808116852
+    },
+    {
+      "policy": "LinearDML",
+      "erupt_revenue": 37.2290389886995,
+      "erupt_se": 1.8360771063138657,
+      "erupt_lift_pct": -0.3331430175187444,
+      "oracle_expected_revenue": 35.74771135118068,
+      "mean_multiplier": 1.1142845232934273
+    },
+    {
+      "policy": "NonParamDML",
+      "erupt_revenue": 37.918118183653434,
+      "erupt_se": 1.8725912603762944,
+      "erupt_lift_pct": 1.511609343505782,
+      "oracle_expected_revenue": 35.83558077980924,
+      "mean_multiplier": 1.0992880248107515
+    },
+    {
+      "policy": "CausalForestDML",
+      "erupt_revenue": 36.730323177884216,
+      "erupt_se": 1.8189640029653402,
+      "erupt_lift_pct": -1.6682684664060088,
+      "oracle_expected_revenue": 35.580565269591666,
+      "mean_multiplier": 1.1121736085637108
+    },
+    {
+      "policy": "OrthoIV",
+      "erupt_revenue": 39.16303030679894,
+      "erupt_se": 1.7777146790050826,
+      "erupt_lift_pct": 4.8443969175004264,
+      "oracle_expected_revenue": 37.86870668712766,
+      "mean_multiplier": 0.946111648380965
+    },
+    {
+      "policy": "DeepIV",
+      "erupt_revenue": 38.81753088206398,
+      "erupt_se": 1.7703234885864134,
+      "erupt_lift_pct": 3.91945115773904,
+      "oracle_expected_revenue": 37.85903147574813,
+      "mean_multiplier": 0.9482925934571647
+    }
+  ],
+  "pricing_simulation": [
+    {
+      "policy": "Historical RMS",
+      "revenue": 38610.0,
+      "profit": 30662.41798842658,
+      "rooms_sold": 180.5,
+      "capacity": 236.0,
+      "adr": 213.90581717451525,
+      "occupancy": 0.7648305084745762,
+      "revpar": 163.60169491525423,
+      "net_margin": 0.7941574200576684,
+      "net_profit": 30662.41798842658,
+      "P_Standard": 160.0,
+      "P_Deluxe": 220.0,
+      "P_Executive Suite": 340.0,
+      "P_Presidential": 780.0,
+      "revpar_lift_pct": 0.0,
+      "profit_lift_pct": 0.0
+    },
+    {
+      "policy": "Biased ML Pricing (XGBoost)",
+      "revenue": 35744.96673056935,
+      "profit": 29534.369313927076,
+      "rooms_sold": 123.77720282500913,
+      "capacity": 236.0,
+      "adr": 288.78473511074606,
+      "occupancy": 0.5244796729873268,
+      "revpar": 151.4617234346159,
+      "net_margin": 0.8262525333019564,
+      "net_profit": 29534.369313927076,
+      "P_Standard": 216.0,
+      "P_Deluxe": 297.0,
+      "P_Executive Suite": 459.00000000000006,
+      "P_Presidential": 595.2828675297532,
+      "revpar_lift_pct": -7.420443588268966,
+      "profit_lift_pct": -3.6789292838069088
+    },
+    {
+      "policy": "Causal ML Pricing (OrthoIV)",
+      "revenue": 40452.93099547338,
+      "profit": 31488.664632377702,
+      "rooms_sold": 218.429825139846,
+      "capacity": 236.0,
+      "adr": 185.19875190841762,
+      "occupancy": 0.9255501065247712,
+      "revpar": 171.41072455709062,
+      "net_margin": 0.7784025497658311,
+      "net_profit": 31488.664632377702,
+      "P_Standard": 136.61422601974348,
+      "P_Deluxe": 175.96118222455792,
+      "P_Executive Suite": 459.00000000000006,
+      "P_Presidential": 1053.0,
+      "revpar_lift_pct": 4.773196051472128,
+      "profit_lift_pct": 2.6946558626361083
+    },
+    {
+      "policy": "DML Pricing - no IV (CausalForestDML)",
+      "revenue": 35631.109413080434,
+      "profit": 29570.312431761347,
+      "rooms_sold": 121.61442901306256,
+      "capacity": 236.0,
+      "adr": 292.98422647902504,
+      "occupancy": 0.5153153771739939,
+      "revpar": 150.97927717406964,
+      "net_margin": 0.8299015360129616,
+      "net_profit": 29570.312431761347,
+      "P_Standard": 216.00000000000006,
+      "P_Deluxe": 297.00000000000006,
+      "P_Executive Suite": 459.00000000000006,
+      "P_Presidential": 1053.0,
+      "revpar_lift_pct": -7.715334335456003,
+      "profit_lift_pct": -3.561707224386035
+    },
+    {
+      "policy": "Causal ML Pricing (DeepIV)",
+      "revenue": 40269.79597617681,
+      "profit": 31319.54269452517,
+      "rooms_sold": 218.429825139846,
+      "capacity": 236.0,
+      "adr": 184.36033609601964,
+      "occupancy": 0.9255501065247712,
+      "revpar": 170.6347287126136,
+      "net_margin": 0.7777427706128307,
+      "net_profit": 31319.54269452517,
+      "P_Standard": 135.93957342403755,
+      "P_Deluxe": 174.68397337690953,
+      "P_Executive Suite": 459.00000000000006,
+      "P_Presidential": 1053.0,
+      "revpar_lift_pct": 4.298875877173813,
+      "profit_lift_pct": 2.14309486729527
+    },
+    {
+      "policy": "Oracle (true elasticity)",
+      "revenue": 40477.01594468998,
+      "profit": 31510.944400365115,
+      "rooms_sold": 218.429825139846,
+      "capacity": 236.0,
+      "adr": 185.30901592204845,
+      "occupancy": 0.9255501065247712,
+      "revpar": 171.51277942665246,
+      "net_margin": 0.7784898087206676,
+      "net_profit": 31510.944400365115,
+      "P_Standard": 136.63670890739806,
+      "P_Deluxe": 176.22851975828348,
+      "P_Executive Suite": 459.00000000000006,
+      "P_Presidential": 1053.0,
+      "revpar_lift_pct": 4.835576132323194,
+      "profit_lift_pct": 2.7673173467885226
+    }
+  ],
+  "gpu_benchmark": {
+    "n_rows": 120013,
+    "xgboost_400_trees_cpu_s": 0.71,
+    "torch_matmul_4096x10_cpu_s": 2.157,
+    "xgboost_400_trees_cuda_s": 1.8,
+    "torch_matmul_4096x10_cuda_s": 0.061,
+    "deepiv_fit_cpu_s": 0.79,
+    "deepiv_fit_cuda_s": 0.52,
+    "deepiv_speedup_x": 1.5,
+    "xgboost_speedup_x": 0.39,
+    "matmul_speedup_x": 35.4
+  },
+  "timings_s": {
+    "data_generation": 0.42,
+    "baselines": 0.79,
+    "LinearDML": 3.94,
+    "NonParamDML": 27.73,
+    "CausalForestDML": 4.46,
+    "OrthoIV": 3.97,
+    "DeepIV": 12.84,
+    "meta_learners": 4.68,
+    "promo_causal_forest": 6.33,
+    "refutation_LinearDML": 43.17,
+    "refutation_OrthoIV": 62.89,
+    "gpu_benchmark": 6.16
+  },
+  "deepiv_history": {
+    "stage1_nll": [
+      0.841784029102196,
+      0.6609141989903842,
+      0.6557315916741043,
+      0.6542544326965153,
+      0.6511559649673296,
+      0.6499365477258874,
+      0.6490533704421477,
+      0.6487289241494155,
+      0.647828912832925,
+      0.6476018279499095,
+      0.6464095151430467,
+      0.6443856344924851,
+      0.6440784614552586,
+      0.64394374134733,
+      0.6421868978178195,
+      0.6422078719827498,
+      0.6419444525621194,
+      0.6399791996873951,
+      0.639416814752322,
+      0.6381843472235722,
+      0.6363608981995982,
+      0.6354747883810431,
+      0.6357804969676133,
+      0.6338906212824795,
+      0.6326886544253386
+    ],
+    "stage2_mse": [
+      1.2250647094119742,
+      0.24709902306117976,
+      0.2361631984068046,
+      0.23339226236731805,
+      0.23227171394400206,
+      0.2322006839012707,
+      0.23166190613016707,
+      0.23163449435058633,
+      0.2312714648438423,
+      0.23138078319769928,
+      0.2312479182430551,
+      0.23131455881316315,
+      0.2310573269996122,
+      0.231267987214312,
+      0.2312041052672843,
+      0.23118528503104108,
+      0.23069113652353604,
+      0.23038144352802337,
+      0.23068213317037523,
+      0.23038697941947728,
+      0.2304523006772796,
+      0.23010682173479738,
+      0.2301143129391336,
+      0.23011443930976627,
+      0.23018298812521154,
+      0.23014508489188681,
+      0.22974811474534035,
+      0.22972610094986154,
+      0.23000012779250142,
+      0.2298359968947181
+    ]
+  },
+  "quick": false
+}

@@ -1,0 +1,25 @@
+numpy==2.5.4
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.9.1
+pyarrow==26.0.1
+pyyaml==6.0.3
+torch==2.15.0
+econml==0.17.0
+dowhy==0.14
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+cvxpy==1.9.3
+# optional GPU array lib (generator falls back to PyTorch/NumPy when absent)
+# cupy-cuda13x
+flask==3.1.3
+flask-cors==6.0.5
+flasgger==0.9.7.1
+streamlit==1.67.0
+plotly==7.1.0
+matplotlib==3.11.2
+seaborn==0.13.2
+requests==2.34.2
+playwright==1.65.2
+pytest==9.2.0

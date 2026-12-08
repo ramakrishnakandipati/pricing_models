@@ -54,7 +54,7 @@ max Σ_k value_k(p_k)   s.t.  Σ_k D̂_k(p_k) ≤ R,   lo_k ≤ p_k ≤ hi_k,   
 | Batch (3,000 contexts) | about 0.3 s, 0.1 ms each |
 | Portfolio cases feasible (n=60) | 90% |
 | Portfolio convergence (feasible cases) | 100% |
-| Portfolio latency p50 / p95 | 58 / 124 ms |
+| Portfolio latency p50 / p95 | 58 to 135 / 124 to 315 ms across runs |
 | Shadow price: non-negative, zero when slack, positive when binding | 100% each |
 
 Latencies are from one Windows workstation and vary run to run.

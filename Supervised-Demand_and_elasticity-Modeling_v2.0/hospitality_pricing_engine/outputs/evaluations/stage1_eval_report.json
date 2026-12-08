@@ -236,7 +236,7 @@
     "xgboost": {
       "monotone_constrained": true,
       "trained_on": "cuda",
-      "fit_seconds": 2.06,
+      "fit_seconds": 2.98,
       "validation": {
         "n": 11880,
         "rmse": 4.469141898087176,
@@ -461,7 +461,7 @@
     "lightgbm": {
       "monotone_constrained": true,
       "trained_on": "cpu",
-      "fit_seconds": 2.01,
+      "fit_seconds": 8.1,
       "validation": {
         "n": 11880,
         "rmse": 4.471138862885637,
@@ -686,7 +686,7 @@
     "monotonic_nn": {
       "monotone_constrained": true,
       "trained_on": "cuda",
-      "fit_seconds": 9.22,
+      "fit_seconds": 13.92,
       "validation": {
         "n": 11880,
         "rmse": 4.365185811773407,
@@ -911,7 +911,7 @@
     "xgboost_unconstrained": {
       "monotone_constrained": false,
       "trained_on": "cuda",
-      "fit_seconds": 1.76,
+      "fit_seconds": 2.64,
       "validation": {
         "n": 11880,
         "rmse": 4.472905821677418,

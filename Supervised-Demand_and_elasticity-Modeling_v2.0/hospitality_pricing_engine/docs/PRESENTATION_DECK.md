@@ -129,8 +129,8 @@ shadow price λ ≈ [V(R+δ) − V(R−δ)] / 2δ
 |---|---|
 | Convergence | 100% |
 | Gap vs 500-point brute force | 0.00% |
-| Single-request p95 | about 7 ms |
-| Portfolio p95 | about 124 ms |
+| Single-request p95 | 7 to 15 ms across runs |
+| Portfolio p95 | 124 to 315 ms across runs |
 | Step cap active | 54.5% |
 | Inventory active | 40.4% |
 

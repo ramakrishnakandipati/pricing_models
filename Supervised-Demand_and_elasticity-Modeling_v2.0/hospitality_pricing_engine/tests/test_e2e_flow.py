@@ -207,3 +207,21 @@ def test_evaluation_reports_meet_release_gates(artifacts):
         # The only permitted breaches are the triples where guardrail bounds made parity impossible.
         assert view["parity_violation_pct"]["with_parity"] <= view["triples_with_relaxed_parity_pct"] + 1e-9
     assert e2e["policies"]["profit"]["lift_vs_historical"]["contribution_profit_lift_pct"] > 0
+
+
+def test_worked_flows_have_two_examples_each_and_respect_guardrails(artifacts):
+    from api.app import PricingService
+    from src.evaluation.flows import STAGES, run_flows
+
+    report = run_flows(PricingService(CFG, artifacts), CFG, artifacts)
+    assert len(report["flows"]) >= 3
+    for flow in report["flows"]:
+        assert len(flow["examples"]) >= 2
+        for example in flow["examples"]:
+            assert list(example["stages"]) == STAGES
+            if flow["kind"] == "single":
+                bounds = example["stages"][STAGES[3]]
+                price = example["stages"][STAGES[4]]["Recommended price ($)"]
+                assert bounds["Price floor ($)"] - 0.01 <= price <= bounds["Price ceiling ($)"] + 0.01
+            else:
+                assert example["stages"][STAGES[3]]["Parity violations in result"] == 0

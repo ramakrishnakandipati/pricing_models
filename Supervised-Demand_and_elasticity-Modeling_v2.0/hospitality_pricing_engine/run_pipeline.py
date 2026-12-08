@@ -27,6 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     from src.data.generator import generate_dataset
     from src.data.pipeline import FeatureBuilder, chronological_split
     from src.evaluation.e2e_eval import evaluate_e2e
+    from src.evaluation.flows import write_flow_report
     from src.evaluation.elasticity_eval import evaluate_elasticity
     from src.evaluation.stage1_eval import evaluate_stage1
     from src.evaluation.stage2_eval import evaluate_stage2
@@ -74,6 +75,9 @@ def main(argv: list[str] | None = None) -> int:
     plots.plot_elasticity(elasticity, plot_dir)
     plots.plot_stage2(stage2, plot_dir)
     plots.plot_e2e(e2e, plot_dir)
+
+    log_event("Worked end-to-end flows")
+    write_flow_report(cfg, out)
 
     elapsed = time.perf_counter() - started
     save_json(

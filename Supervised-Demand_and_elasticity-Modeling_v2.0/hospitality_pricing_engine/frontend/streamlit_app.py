@@ -18,6 +18,7 @@ import streamlit as st  # noqa: E402
 from plotly.subplots import make_subplots  # noqa: E402
 
 from src import load_config, output_dir  # noqa: E402
+from src.evaluation.flows import STAGES, run_flows  # noqa: E402
 from src.utils.device import get_device_info  # noqa: E402
 
 st.set_page_config(page_title="Hotel Pricing Engine", layout="wide")
@@ -84,6 +85,35 @@ def list_rate(prop: str, room: str) -> float:
     return float(CFG["properties"][prop]["base_rate"] * CFG["room_types"][room]["rate_mult"])
 
 
+def artifact_stamp() -> float:
+    return (OUT / "evaluations" / "e2e_eval_report.json").stat().st_mtime
+
+
+@st.cache_data(show_spinner="Running the worked examples...")
+def flow_results(stamp: float) -> dict:
+    from api.app import PricingService
+
+    return run_flows(PricingService(CFG, OUT), CFG, OUT)
+
+
+def fmt(value) -> str:
+    if value is None:
+        return "n/a"
+    return f"{value:,.2f}" if isinstance(value, float) else str(value)
+
+
+def side_by_side(columns: dict) -> pd.DataFrame:
+    """Format before building the frame, so pandas does not turn counts into floats."""
+    return pd.DataFrame({name: {k: fmt(v) for k, v in values.items()} for name, values in columns.items()})
+
+
+def overall_cards(metrics: dict) -> None:
+    items = list(metrics.items())
+    for start in range(0, len(items), 5):
+        for column, (name, value) in zip(st.columns(5), items[start:start + 5]):
+            column.metric(name, fmt(value))
+
+
 st.title("Hospitality Dynamic Pricing Engine")
 stage1 = report("stage1_eval_report.json")
 if stage1 is None:
@@ -92,9 +122,9 @@ if stage1 is None:
 device = get_device_info(CFG)
 st.caption(f"Champion: **{stage1['champion']}** · API: {api_mode()} · Synthetic data: results are simulator results, not real hotel performance.")
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
     ["1 · Pipeline & Stage 1", "2 · Elasticity & Causal Audit", "3 · Price Optimization Studio",
-     "4 · Portfolio Optimizer", "5 · Evaluation Scorecard"]
+     "4 · Portfolio Optimizer", "5 · Evaluation Scorecard", "6 · End-to-End Flow"]
 )
 
 with tab1:
@@ -276,3 +306,44 @@ with tab5:
     status, live = call("/api/v1/metrics")
     if status == 200 and live["api_latency"]:
         st.dataframe(pd.DataFrame(live["api_latency"]).T.round(2), width="stretch")
+
+with tab6:
+    flows = flow_results(artifact_stamp())
+    st.caption("Each example is traced through six stages. 'True' values come from the simulator's known demand curve. "
+               "The examples are hand-picked to show behaviour; use the test-set metrics for how well the system performs.")
+    st.markdown(" → ".join(f"**{s}**" for s in STAGES))
+    titles = {f["title"]: f for f in flows["flows"]}
+    choice = st.radio("Flow", [*titles, "Overall metrics"], horizontal=True)
+    if choice == "Overall metrics":
+        st.subheader("All worked examples")
+        overall_cards(flows["overall_examples"])
+        st.table(side_by_side({f["title"]: f["overall"] for f in flows["flows"]}))
+        st.subheader("Full test set, by stage")
+        st.table(pd.DataFrame([{"stage": stage, "metric": k, "value": fmt(v)}
+                               for stage, values in flows["overall_pipeline"].items() for k, v in values.items()]).set_index("stage"))
+    else:
+        flow = titles[choice]
+        columns = st.columns(len(flow["examples"]))
+        for i, (column, example) in enumerate(zip(columns, flow["examples"]), 1):
+            with column:
+                st.markdown(f"#### Example {i}: {example['name']}")
+                st.write(example["story"].replace("$", "\$"))
+                chart = example["chart"]
+                figure = go.Figure()
+                if flow["kind"] == "single":
+                    figure.add_trace(go.Scatter(x=chart["price"], y=chart["predicted"], name="predicted demand"))
+                    figure.add_trace(go.Scatter(x=chart["price"], y=chart["true"], name="true demand", line_dash="dash"))
+                    figure.add_vline(x=chart["current"], line_dash="dot", annotation_text="current")
+                    figure.add_vline(x=chart["recommended"], line_color="green", annotation_text="recommended",
+                                     annotation_position="bottom right")
+                    figure.update_xaxes(title="price")
+                else:
+                    figure.add_trace(go.Bar(x=chart["rate"], y=chart["current"], name="current price"))
+                    figure.add_trace(go.Bar(x=chart["rate"], y=chart["recommended"], name="recommended price"))
+                figure.update_layout(height=330, margin=dict(l=10, r=10, t=30, b=10), legend=dict(orientation="h", y=1.12))
+                st.plotly_chart(figure, width="stretch", key=f"flow_{flow['id']}_{i}")
+        for stage in STAGES:
+            st.markdown(f"##### {stage}")
+            st.table(side_by_side({f"Example {i}": e["stages"][stage] for i, e in enumerate(flow["examples"], 1)}))
+        st.subheader("Flow metrics (both examples)")
+        overall_cards(flow["overall"])

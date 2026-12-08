@@ -1,7 +1,7 @@
 {
   "quick": false,
   "rows": 78840,
-  "seconds": 54.4,
+  "seconds": 121.4,
   "champion": "monotonic_nn",
   "device": {
     "cuda": true,

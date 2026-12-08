@@ -1,0 +1,85 @@
+seed: 42
+
+compute:
+  use_gpu: true            # falls back to CPU automatically; PRICING_FORCE_CPU=1 overrides
+  lightgbm_try_gpu: true
+
+paths:
+  output_dir: outputs      # PRICING_OUTPUT_DIR overrides
+
+data:
+  start_date: "2024-01-01"
+  n_days: 730
+  snapshots_per_series_day: 3
+  max_lead_time: 180
+  randomized_price_share: 0.10
+  randomized_ratio_range: [0.70, 1.35]
+  rule_price_noise_sd: 0.09
+  hidden_shock_sd: 0.12
+  hidden_shock_price_loading: 0.15
+  train_frac: 0.70
+  val_frac: 0.15
+  trailing_window_days: 28
+
+properties:
+  P001: {name: "City Centre", base_rate: 180, demand_factor: 1.10, cost_factor: 1.00, season_phase: 100}
+  P002: {name: "Airport", base_rate: 140, demand_factor: 1.15, cost_factor: 0.90, season_phase: 60}
+  P003: {name: "Beach Resort", base_rate: 220, demand_factor: 0.95, cost_factor: 1.15, season_phase: 130}
+  P004: {name: "Boutique Downtown", base_rate: 260, demand_factor: 0.85, cost_factor: 1.25, season_phase: 90}
+
+room_types:
+  Standard: {rate_mult: 1.0, capacity: 60, demand_factor: 1.30, marginal_cost: 32, sensitivity_mult: 1.05}
+  Deluxe: {rate_mult: 1.4, capacity: 36, demand_factor: 0.90, marginal_cost: 44, sensitivity_mult: 0.95}
+  Suite: {rate_mult: 2.3, capacity: 16, demand_factor: 0.55, marginal_cost: 75, sensitivity_mult: 0.85}
+
+channels:
+  Direct: {commission: 0.03, base_demand: 14.0, sensitivity: 1.8, price_offset: 0.00}
+  OTA: {commission: 0.18, base_demand: 18.0, sensitivity: 2.5, price_offset: 0.03}
+  Corporate: {commission: 0.08, base_demand: 10.0, sensitivity: 1.1, price_offset: -0.08}
+
+models:
+  glm: {alpha: 1.0}
+  xgboost: {n_estimators: 600, learning_rate: 0.05, max_depth: 6, min_child_weight: 20, subsample: 0.85, colsample_bytree: 0.85, reg_lambda: 2.0, early_stopping_rounds: 40}
+  lightgbm: {n_estimators: 800, learning_rate: 0.04, num_leaves: 47, min_child_samples: 80, subsample: 0.85, colsample_bytree: 0.85, reg_lambda: 2.0, early_stopping_rounds: 40}
+  monotonic_nn: {hidden: [128, 64], price_units: 8, dropout: 0.05, lr: 0.003, weight_decay: 0.0001, batch_size: 1024, epochs: 80, patience: 10}
+
+evaluation:
+  wql_quantiles: [0.1, 0.5, 0.9]
+  monotonicity_contexts: 1000
+  monotonicity_grid_points: 50
+  monotonicity_ratio_range: [0.6, 1.5]   # price / competitor ADR
+  monotonicity_tolerance: 1.0e-7
+  elasticity_window: 0.05                # half-width of the finite difference used for point elasticity
+  arc_perturbations: [-0.15, -0.10, -0.05, 0.05, 0.10, 0.15]
+  dml_folds: 5
+  bootstrap_samples: 300
+  stage2_single_contexts: 300
+  stage2_batch_contexts: 3000
+  stage2_portfolio_cases: 60
+  e2e_ips_bandwidth: 0.05                # kernel bandwidth on price / competitor ADR
+
+optimizer:
+  default_objective: profit              # profit | revpar | net_revpar
+  grid_points: 121
+  brute_force_points: 500
+  min_margin_over_cost: 0.05
+  brand_floor_mult: 0.60                 # x property base_rate x room rate_mult
+  brand_ceiling_mult: 1.80
+  max_step_change: 0.20
+  comp_band: [0.75, 1.35]
+  enforce_parity: true
+
+api:
+  host: 127.0.0.1
+  port: 5000
+  max_prices: 200
+  max_portfolio_items: 30
+  latency_sla_ms: 1000
+
+quick:                                   # overrides applied by run_pipeline.py --quick
+  data: {n_days: 240, snapshots_per_series_day: 2}
+  models:
+    xgboost: {n_estimators: 150}
+    lightgbm: {n_estimators: 150}
+    monotonic_nn: {epochs: 12, patience: 5}
+  evaluation: {monotonicity_contexts: 200, bootstrap_samples: 100, stage2_single_contexts: 60, stage2_batch_contexts: 500, stage2_portfolio_cases: 12}

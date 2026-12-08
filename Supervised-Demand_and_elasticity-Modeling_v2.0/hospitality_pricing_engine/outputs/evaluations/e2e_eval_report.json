@@ -1,0 +1,292 @@
+{
+  "champion": "monotonic_nn",
+  "test_rows": 11880,
+  "baseline_historical": {
+    "gross_revpar": 63.67404171941682,
+    "net_revpar": 57.11998380293006,
+    "contribution_profit": 20214607.44795755,
+    "occupancy_rate": 0.2482996695269546,
+    "adr": 256.44029990343813,
+    "rooms_sold": 110125.8694285949
+  },
+  "policies": {
+    "profit": {
+      "pipeline": {
+        "gross_revpar": 72.25180076765102,
+        "net_revpar": 64.61100760739448,
+        "contribution_profit": 22716446.306195863,
+        "occupancy_rate": 0.29196508721403613,
+        "adr": 247.46726212057018,
+        "rooms_sold": 129492.35548116932
+      },
+      "oracle_optimal": {
+        "gross_revpar": 72.73526959781886,
+        "net_revpar": 65.03752674904713,
+        "contribution_profit": 22842483.180295266,
+        "occupancy_rate": 0.29524226694260164,
+        "adr": 246.35791599567753,
+        "rooms_sold": 130945.85023438267
+      },
+      "lift_vs_historical": {
+        "gross_revpar_lift_pct": 13.471359468639617,
+        "net_revpar_lift_pct": 13.11454119158935,
+        "contribution_profit_lift_pct": 12.376391006747426,
+        "occupancy_change_pts": 4.366541768708155,
+        "adr_change_pct": -3.499074750047758
+      },
+      "oracle_lift_vs_historical": {
+        "gross_revpar_lift_pct": 14.230646639851821,
+        "net_revpar_lift_pct": 13.86124858409174,
+        "contribution_profit_lift_pct": 12.99988505393031,
+        "occupancy_change_pts": 4.6942597415647045,
+        "adr_change_pct": -3.9316690518444624
+      },
+      "regret": {
+        "metric": "contribution_profit",
+        "absolute": 126036.87409940362,
+        "pct_of_oracle": 0.5517652047923033,
+        "share_of_achievable_gain_captured_pct": 95.20384953715893
+      }
+    },
+    "revpar": {
+      "pipeline": {
+        "gross_revpar": 72.50418109341952,
+        "net_revpar": 64.84617180111243,
+        "contribution_profit": 22666806.696077187,
+        "occupancy_rate": 0.3000758791609482,
+        "adr": 241.61949069732228,
+        "rooms_sold": 133089.65392546373
+      },
+      "oracle_optimal": {
+        "gross_revpar": 72.94072803543908,
+        "net_revpar": 65.22775127508973,
+        "contribution_profit": 22757039.921667404,
+        "occupancy_rate": 0.30410070619584134,
+        "adr": 239.8571478109792,
+        "rooms_sold": 134874.74521197955
+      },
+      "lift_vs_historical": {
+        "gross_revpar_lift_pct": 13.867722443178957,
+        "net_revpar_lift_pct": 13.526243328146828,
+        "contribution_profit_lift_pct": 12.130827939314763,
+        "occupancy_change_pts": 5.1776209633993595,
+        "adr_change_pct": -5.7794384157624945
+      },
+      "oracle_lift_vs_historical": {
+        "gross_revpar_lift_pct": 14.553318849864164,
+        "net_revpar_lift_pct": 14.19427480955233,
+        "contribution_profit_lift_pct": 12.577204282869904,
+        "occupancy_change_pts": 5.580103666888675,
+        "adr_change_pct": -6.466671618580726
+      },
+      "regret": {
+        "metric": "gross_revpar",
+        "absolute": 0.4365469420195609,
+        "pct_of_oracle": 0.598495454840346,
+        "share_of_achievable_gain_captured_pct": 95.28907176598
+      }
+    },
+    "net_revpar": {
+      "pipeline": {
+        "gross_revpar": 72.50418109341952,
+        "net_revpar": 64.84617180111243,
+        "contribution_profit": 22666806.696077187,
+        "occupancy_rate": 0.3000758791609482,
+        "adr": 241.61949069732228,
+        "rooms_sold": 133089.65392546373
+      },
+      "oracle_optimal": {
+        "gross_revpar": 72.94072803543908,
+        "net_revpar": 65.22775127508973,
+        "contribution_profit": 22757039.921667404,
+        "occupancy_rate": 0.30410070619584134,
+        "adr": 239.8571478109792,
+        "rooms_sold": 134874.74521197955
+      },
+      "lift_vs_historical": {
+        "gross_revpar_lift_pct": 13.867722443178957,
+        "net_revpar_lift_pct": 13.526243328146828,
+        "contribution_profit_lift_pct": 12.130827939314763,
+        "occupancy_change_pts": 5.1776209633993595,
+        "adr_change_pct": -5.7794384157624945
+      },
+      "oracle_lift_vs_historical": {
+        "gross_revpar_lift_pct": 14.553318849864164,
+        "net_revpar_lift_pct": 14.19427480955233,
+        "contribution_profit_lift_pct": 12.577204282869904,
+        "occupancy_change_pts": 5.580103666888675,
+        "adr_change_pct": -6.466671618580726
+      },
+      "regret": {
+        "metric": "net_revpar",
+        "absolute": 0.38157947397729686,
+        "pct_of_oracle": 0.5849955985268204,
+        "share_of_achievable_gain_captured_pct": 95.29365543242874
+      }
+    }
+  },
+  "lift_excluding_price_tests": {
+    "n": 10682,
+    "gross_revpar_lift_pct": 13.38524741163661,
+    "net_revpar_lift_pct": 13.027450185285344,
+    "contribution_profit_lift_pct": 12.2375629288047,
+    "occupancy_change_pts": 4.424451784806477,
+    "adr_change_pct": -3.6840383716237617
+  },
+  "parity": {
+    "matched_test_rows": {
+      "rows": 11880,
+      "without_parity": {
+        "gross_revpar_lift_pct": 13.471359468639617,
+        "net_revpar_lift_pct": 13.114541191589387,
+        "contribution_profit_lift_pct": 12.376391006747426,
+        "occupancy_change_pts": 4.366541768708151,
+        "adr_change_pct": -3.499074750047758
+      },
+      "with_parity": {
+        "gross_revpar_lift_pct": 8.658553767192062,
+        "net_revpar_lift_pct": 8.426124073361866,
+        "contribution_profit_lift_pct": 7.897744103337737,
+        "occupancy_change_pts": 2.972213099667828,
+        "adr_change_pct": -2.9576711579593398
+      },
+      "profit_lift_by_channel": {
+        "Direct": {
+          "without_parity": 10.587628991271574,
+          "with_parity": 6.8643344125273575
+        },
+        "OTA": {
+          "without_parity": 18.458267682579212,
+          "with_parity": 13.036815277273957
+        },
+        "Corporate": {
+          "without_parity": 6.522558135257693,
+          "with_parity": 2.2499935538516125
+        }
+      },
+      "parity_violation_pct": {
+        "baseline": 70.9090909090909,
+        "without_parity": 91.5909090909091,
+        "with_parity": 2.6262626262626263
+      },
+      "triples_with_relaxed_parity_pct": 2.6262626262626263,
+      "regret_vs_parity_oracle_pct": 0.3903965818080783
+    },
+    "same_moment": {
+      "rows": 11880,
+      "without_parity": {
+        "gross_revpar_lift_pct": 15.044051042243936,
+        "net_revpar_lift_pct": 14.659162979244577,
+        "contribution_profit_lift_pct": 13.64371169688604,
+        "occupancy_change_pts": 4.90388019979022,
+        "adr_change_pct": -4.48086564521964
+      },
+      "with_parity": {
+        "gross_revpar_lift_pct": 15.000955147145978,
+        "net_revpar_lift_pct": 14.5969494193062,
+        "contribution_profit_lift_pct": 12.906678337391764,
+        "occupancy_change_pts": 5.609539076882672,
+        "adr_change_pct": -6.792943637969249
+      },
+      "profit_lift_by_channel": {
+        "Direct": {
+          "without_parity": 11.688335255002267,
+          "with_parity": 11.340085313963737
+        },
+        "OTA": {
+          "without_parity": 20.43340859325943,
+          "with_parity": 20.423737184272596
+        },
+        "Corporate": {
+          "without_parity": 7.123857957197559,
+          "with_parity": 4.807513831469035
+        }
+      },
+      "parity_violation_pct": {
+        "baseline": 0.0,
+        "without_parity": 71.5909090909091,
+        "with_parity": 0.0
+      },
+      "triples_with_relaxed_parity_pct": 0.0,
+      "regret_vs_parity_oracle_pct": 0.444626443128744
+    }
+  },
+  "regret_by_model": {
+    "loglog_glm": {
+      "contribution_profit_lift_pct": 10.828253304154135,
+      "profit_regret": 438986.8334324658,
+      "profit_regret_pct": 1.9217999635484084
+    },
+    "xgboost": {
+      "contribution_profit_lift_pct": 11.240906788417952,
+      "profit_regret": 355570.5514682159,
+      "profit_regret_pct": 1.556619517509128
+    },
+    "lightgbm": {
+      "contribution_profit_lift_pct": 11.409074049013313,
+      "profit_regret": 321576.19988287985,
+      "profit_regret_pct": 1.4077987815277582
+    },
+    "monotonic_nn": {
+      "contribution_profit_lift_pct": 12.376391006747426,
+      "profit_regret": 126036.87409940362,
+      "profit_regret_pct": 0.5517652047923033
+    },
+    "xgboost_unconstrained": {
+      "contribution_profit_lift_pct": 11.055193526913397,
+      "profit_regret": 393111.7582601607,
+      "profit_regret_pct": 1.7209677037182753
+    }
+  },
+  "off_policy_profit": {
+    "ips_value": 1823.444953805595,
+    "dr_value": 1802.8183597048424,
+    "direct_method_value": 1894.8660889442233,
+    "logged_value": 1658.4578685016836,
+    "effective_sample_size": 949.6932136236251,
+    "n": 11880,
+    "bandwidth": 0.05,
+    "ips_lift_pct": 9.948222890519814,
+    "dr_lift_pct": 8.704501570098957,
+    "oracle_value": 1912.1587799828167
+  },
+  "segment_lift_profit_objective": [
+    {
+      "channel": "Direct",
+      "n": 3960,
+      "gross_revpar_lift_pct": 12.612960425125488,
+      "net_revpar_lift_pct": 12.612960425125477,
+      "contribution_profit_lift_pct": 10.58762899127156,
+      "occupancy_change_pts": 5.883029195620537,
+      "adr_change_pct": -8.4922151810341
+    },
+    {
+      "channel": "OTA",
+      "n": 3960,
+      "gross_revpar_lift_pct": 21.075996745286393,
+      "net_revpar_lift_pct": 21.075996745286407,
+      "contribution_profit_lift_pct": 18.458267682579212,
+      "occupancy_change_pts": 9.667529548290666,
+      "adr_change_pct": -9.058211667738409
+    },
+    {
+      "channel": "Corporate",
+      "n": 3960,
+      "gross_revpar_lift_pct": 2.6228065402438876,
+      "net_revpar_lift_pct": 2.622806540243906,
+      "contribution_profit_lift_pct": 6.522558135257693,
+      "occupancy_change_pts": -2.450933437786737,
+      "adr_change_pct": 17.11490584055955
+    }
+  ],
+  "flow_check": {
+    "checks": {
+      "price_is_finite": true,
+      "price_within_bounds": true,
+      "demand_non_negative": true,
+      "objective_not_worse_than_current_when_current_feasible": true
+    },
+    "passed": true
+  },
+  "notes": "Oracle KPIs use min(expected demand, remaining inventory) per snapshot-segment. Lift is measured inside a synthetic simulator and is not a forecast of real-world lift."
+}

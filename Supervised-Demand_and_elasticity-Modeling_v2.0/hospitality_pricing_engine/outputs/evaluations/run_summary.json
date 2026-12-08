@@ -1,0 +1,21 @@
+{
+  "quick": false,
+  "rows": 78840,
+  "seconds": 54.4,
+  "champion": "monotonic_nn",
+  "device": {
+    "cuda": true,
+    "torch_device": "cuda",
+    "xgboost_device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "vram_gb": 24.0,
+    "reason": "CUDA available"
+  },
+  "model_devices": {
+    "loglog_glm": "cpu",
+    "xgboost": "cuda",
+    "lightgbm": "cpu",
+    "monotonic_nn": "cuda",
+    "xgboost_unconstrained": "cuda"
+  }
+}

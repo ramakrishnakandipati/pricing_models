@@ -1,0 +1,251 @@
+{
+  "methods": {
+    "naive_ols_pooled": {
+      "mean_estimate": -0.5995138179393137,
+      "mean_truth": -1.7503787600165126,
+      "bias": 1.1508649420771988,
+      "mae": 1.1509537560930474,
+      "rmse": 1.3533652967987864,
+      "sign_consistency_pct": 100.0,
+      "correlation": null
+    },
+    "naive_ols_segment": {
+      "mean_estimate": -0.6677070416486329,
+      "mean_truth": -1.7503787600165126,
+      "bias": 1.0826717183678796,
+      "mae": 1.082765583985662,
+      "rmse": 1.2718170217003322,
+      "sign_consistency_pct": 100.0,
+      "correlation": 0.8363878179797682
+    },
+    "stage1_simulated": {
+      "mean_estimate": -1.6019248036381897,
+      "mean_truth": -1.7503787600165126,
+      "bias": 0.14845395637832295,
+      "mae": 0.16263158833828995,
+      "rmse": 0.20948183775143386,
+      "sign_consistency_pct": 100.0,
+      "correlation": 0.9842299105090672
+    },
+    "causal_dml": {
+      "mean_estimate": -1.5291094212138443,
+      "mean_truth": -1.7503787600165126,
+      "bias": 0.22126933880266844,
+      "mae": 0.25406442337170054,
+      "rmse": 0.32540480783670434,
+      "sign_consistency_pct": 99.97474747474747,
+      "correlation": 0.9428418403986009
+    }
+  },
+  "confounding_bias_reduction_pct": {
+    "stage1_simulated": 86.28818377170539,
+    "causal_dml": 79.56265643142221
+  },
+  "bias_reduction_reference": "naive_ols_segment",
+  "segments": [
+    {
+      "channel": "Corporate",
+      "lead_bucket": "0-7d",
+      "n_test": 309,
+      "n_train": 1381,
+      "true": -0.8104356043550154,
+      "naive_ols": -0.6005039371981243,
+      "stage1_simulated": -0.7517064019203465,
+      "causal_dml": -0.670947751824799,
+      "dml_segment_slope": -0.628545256525628,
+      "dml_ci_low": -0.8161029137411071,
+      "dml_ci_high": -0.4545568561487147,
+      "truth_inside_ci": true
+    },
+    {
+      "channel": "Corporate",
+      "lead_bucket": "31-90d",
+      "n_test": 1862,
+      "n_train": 8528,
+      "true": -1.0141992783232332,
+      "naive_ols": -0.5940600587860857,
+      "stage1_simulated": -0.9461283447924028,
+      "causal_dml": -0.8487769618021197,
+      "dml_segment_slope": -0.7992531101649599,
+      "dml_ci_low": -0.8918584709200873,
+      "dml_ci_high": -0.7114940144976846,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "Corporate",
+      "lead_bucket": "8-30d",
+      "n_test": 913,
+      "n_train": 4538,
+      "true": -0.8650453096427049,
+      "naive_ols": -0.6028687880247683,
+      "stage1_simulated": -0.8036101309727539,
+      "causal_dml": -0.6584831351266768,
+      "dml_segment_slope": -0.6198630848888954,
+      "dml_ci_low": -0.7214726068353701,
+      "dml_ci_high": -0.5186079432339908,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "Corporate",
+      "lead_bucket": "91d+",
+      "n_test": 876,
+      "n_train": 3913,
+      "true": -1.1802193421250995,
+      "naive_ols": -0.6803367183063537,
+      "stage1_simulated": -1.086593024440169,
+      "causal_dml": -1.0239690743207996,
+      "dml_segment_slope": -0.9919709370330504,
+      "dml_ci_low": -1.1601935666025271,
+      "dml_ci_high": -0.8503004905250179,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "Direct",
+      "lead_bucket": "0-7d",
+      "n_test": 301,
+      "n_train": 1470,
+      "true": -1.4318348253488293,
+      "naive_ols": -0.6768062538966133,
+      "stage1_simulated": -1.3353267601942254,
+      "causal_dml": -1.2687516909905323,
+      "dml_segment_slope": -1.200972742423382,
+      "dml_ci_low": -1.3316155553835771,
+      "dml_ci_high": -1.0608326846989002,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "Direct",
+      "lead_bucket": "31-90d",
+      "n_test": 1883,
+      "n_train": 8541,
+      "true": -1.7703017226441806,
+      "naive_ols": -0.6707004650260167,
+      "stage1_simulated": -1.6523998913720241,
+      "causal_dml": -1.560128692168843,
+      "dml_segment_slope": -1.5121918638614011,
+      "dml_ci_low": -1.5882719301388841,
+      "dml_ci_high": -1.4347788702253432,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "Direct",
+      "lead_bucket": "8-30d",
+      "n_test": 955,
+      "n_train": 4471,
+      "true": -1.5167132159008365,
+      "naive_ols": -0.6322195494120105,
+      "stage1_simulated": -1.4128743226125196,
+      "causal_dml": -1.2869827803134755,
+      "dml_segment_slope": -1.2568957766791111,
+      "dml_ci_low": -1.3486026959484612,
+      "dml_ci_high": -1.1576840177586623,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "Direct",
+      "lead_bucket": "91d+",
+      "n_test": 821,
+      "n_train": 3878,
+      "true": -2.07888158472509,
+      "naive_ols": -0.7058955212568023,
+      "stage1_simulated": -1.9094726526133163,
+      "causal_dml": -1.8284270079739615,
+      "dml_segment_slope": -1.7809661993543553,
+      "dml_ci_low": -1.8893483277268177,
+      "dml_ci_high": -1.6557760333416631,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "OTA",
+      "lead_bucket": "0-7d",
+      "n_test": 285,
+      "n_train": 1494,
+      "true": -2.0426227956931404,
+      "naive_ols": -0.6364206321677467,
+      "stage1_simulated": -1.8641427661081706,
+      "causal_dml": -1.7110619402461986,
+      "dml_segment_slope": -1.651812844693223,
+      "dml_ci_low": -1.8021717157157413,
+      "dml_ci_high": -1.519453966666428,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "OTA",
+      "lead_bucket": "31-90d",
+      "n_test": 1862,
+      "n_train": 8599,
+      "true": -2.5244661102974906,
+      "naive_ols": -0.7172408186661706,
+      "stage1_simulated": -2.2910809989849414,
+      "causal_dml": -2.2460500098953746,
+      "dml_segment_slope": -2.190923285173331,
+      "dml_ci_low": -2.2525765704830083,
+      "dml_ci_high": -2.124575753717667,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "OTA",
+      "lead_bucket": "8-30d",
+      "n_test": 953,
+      "n_train": 4403,
+      "true": -2.168093199475293,
+      "naive_ols": -0.6834443116011305,
+      "stage1_simulated": -1.9883466049814844,
+      "causal_dml": -1.8832170852710577,
+      "dml_segment_slope": -1.8259127820798475,
+      "dml_ci_low": -1.9091417720470747,
+      "dml_ci_high": -1.739384657264147,
+      "truth_inside_ci": false
+    },
+    {
+      "channel": "OTA",
+      "lead_bucket": "91d+",
+      "n_test": 860,
+      "n_train": 3864,
+      "true": -2.9806952999386267,
+      "naive_ols": -0.7861717160948816,
+      "stage1_simulated": -2.5916333405540954,
+      "causal_dml": -2.7506453321030673,
+      "dml_segment_slope": -2.703716822902473,
+      "dml_ci_low": -2.843995511215188,
+      "dml_ci_high": -2.564906372206671,
+      "truth_inside_ci": false
+    }
+  ],
+  "plausibility": {
+    "naive_ols_pooled": {
+      "negative_pct": 100.0,
+      "in_range_minus6_to_0_pct": 100.0,
+      "inelastic_pct": 100.0,
+      "p05": -0.5995138179393138,
+      "p50": -0.5995138179393138,
+      "p95": -0.5995138179393138
+    },
+    "naive_ols_segment": {
+      "negative_pct": 100.0,
+      "in_range_minus6_to_0_pct": 100.0,
+      "inelastic_pct": 100.0,
+      "p05": -0.7861717160948816,
+      "p50": -0.6707004650260169,
+      "p95": -0.5940600587860857
+    },
+    "stage1_simulated": {
+      "negative_pct": 100.0,
+      "in_range_minus6_to_0_pct": 100.0,
+      "inelastic_pct": 22.011784511784512,
+      "p05": -2.6586073354487834,
+      "p50": -1.5734935777865944,
+      "p95": -0.7003847895406498
+    },
+    "causal_dml": {
+      "negative_pct": 99.97474747474747,
+      "in_range_minus6_to_0_pct": 99.97474747474747,
+      "inelastic_pct": 26.54040404040404,
+      "p05": -2.647005088350713,
+      "p50": -1.511744168658918,
+      "p95": -0.5702686907980266
+    }
+  },
+  "dml_average_elasticity": -1.4759763196648805,
+  "caveat": "DML controls only observed confounders; the synthetic logging policy also reacts to a hidden demand shock. The segment bootstrap holds nuisance models fixed, so its intervals are narrower than the full uncertainty."
+}

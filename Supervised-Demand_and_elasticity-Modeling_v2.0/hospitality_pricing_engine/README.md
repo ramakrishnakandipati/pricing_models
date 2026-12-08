@@ -248,4 +248,4 @@ outputs/              generated: models, plots, evaluations, screenshots, logs, 
 
 ## Docs
 [Stage 1](docs/STAGE1_DEMAND_DOCS.md) · [Elasticity](docs/ELASTICITY_DOCS.md) · [Stage 2](docs/STAGE2_OPTIMIZATION_DOCS.md) ·
-[Evaluation](docs/EVALUATION_FRAMEWORK.md) · [API](docs/API_SPEC.md) · [Deck](docs/PRESENTATION_DECK.md)
+[Evaluation](docs/EVALUATION_FRAMEWORK.md) · [API](docs/API_SPEC.md) · [Deck](docs/PRESENTATION_DECK.md) · [PowerPoint](presentation/README.md)
